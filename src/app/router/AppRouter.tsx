@@ -11,6 +11,7 @@ import SearchPage from '../../pages/SearchPage'
 import LoginPage from '../../pages/LoginPage'
 import RegisterPage from '../../pages/RegisterPage'
 import AccountPage from '../../pages/AccountPage'
+import CheckoutPage from '../../pages/CheckoutPage'
 import GuestRoute from '../../features/auth/components/GuestRoute'
 import ProtectedRoute from '../../features/auth/components/ProtectedRoute'
 
@@ -21,6 +22,7 @@ function AppRouter() {
         <Route path="/" element={<HomePage />} />
         <Route path="/products" element={<ProductsPage />} />
        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/products/:slug" element={<ProductDetailsPage />} />
