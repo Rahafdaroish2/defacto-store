@@ -1,7 +1,8 @@
-
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import QuantitySelector from '../components/ui/QuantitySelector'
 import { useCartStore } from '../features/cart/store/cartStore'
+import { getOrderTotals } from '../features/checkout/utils/orderTotals'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { formatPrice } from '../utils/formatPrice'
 
@@ -13,29 +14,18 @@ function CartPage() {
   const updateQuantity = useCartStore((state) => state.updateQuantity)
   const removeItem = useCartStore((state) => state.removeItem)
 
-  const totalItems = items.reduce(
-    (total, item) => total + item.quantity,
-    0,
-  )
+  const totalItems = items.reduce((total, item) => total + item.quantity, 0)
 
-  const subtotal = items.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0,
-  )
+  const { subtotal } = getOrderTotals(items)
 
   if (items.length === 0) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-20 text-center">
         <h1 className="text-3xl font-bold">{t('cart')}</h1>
 
-        <p className="mt-4 text-gray-500">
-          {t('cartPage.empty')}
-        </p>
+        <p className="mt-4 text-gray-500">{t('cartPage.empty')}</p>
 
-        <Link
-          to="/products"
-          className="mt-6 inline-block bg-brand-black px-6 py-3 text-white"
-        >
+        <Link to="/products" className="mt-6 inline-block bg-brand-black px-6 py-3 text-white">
           {t('cartPage.continueShopping')}
         </Link>
       </section>
@@ -46,28 +36,16 @@ function CartPage() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <h1 className="text-3xl font-bold">{t('cart')}</h1>
 
-      <p className="mt-2 text-gray-500">
-        {t('cartPage.count', { count: totalItems })}
-      </p>
+      <p className="mt-2 text-gray-500">{t('cartPage.count', { count: totalItems })}</p>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           {items.map((item) => (
-            <article
-              key={item.id}
-              className="flex gap-4 border-b border-gray-200 pb-6"
-            >
-              <img
-                src={item.image}
-                alt={item.name}
-                className="h-36 w-28 object-cover"
-              />
+            <article key={item.id} className="flex gap-4 border-b border-gray-200 pb-6">
+              <img src={item.image} alt={item.name} className="h-36 w-28 object-cover" />
 
               <div className="flex-1 space-y-2">
-                <Link
-                  to={`/products/${item.slug}`}
-                  className="font-semibold hover:underline"
-                >
+                <Link to={`/products/${item.slug}`} className="font-semibold hover:underline">
                   {item.name}
                 </Link>
 
@@ -75,37 +53,15 @@ function CartPage() {
                   {t('cartPage.color', { color: item.colorName })}
                 </p>
 
-                <p className="text-sm text-gray-500">
-                  {t('cartPage.size', { size: item.size })}
-                </p>
+                <p className="text-sm text-gray-500">{t('cartPage.size', { size: item.size })}</p>
 
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    disabled={item.quantity <= 1}
-                    onClick={() =>
-                      updateQuantity(item.id, item.quantity - 1)
-                    }
-                    className="size-10 border disabled:opacity-30"
-                    aria-label={t('cartPage.decrease', { name: item.name })}
-                  >
-                    -
-                  </button>
-
-                  <span>{item.quantity}</span>
-
-                  <button
-                    type="button"
-                    disabled={item.quantity >= item.stock}
-                    onClick={() =>
-                      updateQuantity(item.id, item.quantity + 1)
-                    }
-                    className="size-10 border disabled:opacity-30"
-                    aria-label={t('cartPage.increase', { name: item.name })}
-                  >
-                    +
-                  </button>
-                </div>
+                <QuantitySelector
+                  quantity={item.quantity}
+                  max={item.stock}
+                  decreaseLabel={t('cartPage.decrease', { name: item.name })}
+                  increaseLabel={t('cartPage.increase', { name: item.name })}
+                  onChange={(quantity) => updateQuantity(item.id, quantity)}
+                />
 
                 <p className="font-semibold">
                   <bdi>{formatPrice(item.price * item.quantity)}</bdi>
@@ -137,9 +93,7 @@ function CartPage() {
             <bdi>{formatPrice(subtotal)}</bdi>
           </div>
 
-          <p className="mt-2 text-sm text-gray-500">
-            {t('cartPage.shippingNote')}
-          </p>
+          <p className="mt-2 text-sm text-gray-500">{t('cartPage.shippingNote')}</p>
 
           <Link
             to="/checkout"

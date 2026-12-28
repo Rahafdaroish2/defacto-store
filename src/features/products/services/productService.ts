@@ -20,7 +20,11 @@ const normalizeText = (text: string) =>
     .replace(/ى/g, 'ي')
     .replace(/ة/g, 'ه')
 
-const toWords = (text: string) => normalizeText(text).split(/\s+/).filter(Boolean)
+// Without the Arabic "the", so "الجاكيت" matches "جاكيت"
+const removeArticle = (word: string) => word.replace(/^ال(?=..)/, '')
+
+const toWords = (text: string) =>
+  normalizeText(text).split(/\s+/).filter(Boolean).map(removeArticle)
 
 const getSearchWords = (product: Product) =>
   toWords(

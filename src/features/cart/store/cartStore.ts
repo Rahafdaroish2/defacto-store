@@ -1,4 +1,3 @@
-
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import type { CartItem } from '../types/cart'
@@ -35,10 +34,7 @@ export const useCartStore = create<CartState>()(
                 item.id === existingItem.id
                   ? {
                       ...item,
-                      quantity: Math.min(
-                        item.quantity + newItem.quantity,
-                        item.stock,
-                      ),
+                      quantity: Math.min(item.quantity + newItem.quantity, item.stock),
                     }
                   : item,
               ),
@@ -64,10 +60,7 @@ export const useCartStore = create<CartState>()(
             item.id === id
               ? {
                   ...item,
-                  quantity: Math.min(
-                    Math.max(quantity, 1),
-                    item.stock,
-                  ),
+                  quantity: Math.min(Math.max(quantity, 1), item.stock),
                 }
               : item,
           ),

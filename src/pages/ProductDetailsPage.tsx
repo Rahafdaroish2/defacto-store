@@ -1,4 +1,3 @@
-
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
@@ -11,7 +10,12 @@ function ProductDetailsPage() {
   const { t } = useTranslation()
   const { slug = '' } = useParams()
 
-  const { data: product, isPending, isLoadingError, refetch } = useQuery(productQueries.detail(slug))
+  const {
+    data: product,
+    isPending,
+    isLoadingError,
+    refetch,
+  } = useQuery(productQueries.detail(slug))
 
   const isMissing = !product && !isPending && !isLoadingError
   usePageTitle(isMissing ? t('productPage.notFoundTitle') : product?.name)
@@ -41,13 +45,9 @@ function ProductDetailsPage() {
   if (!product) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold text-brand-black">
-          {t('productPage.notFoundTitle')}
-        </h1>
+        <h1 className="text-2xl font-bold text-brand-black">{t('productPage.notFoundTitle')}</h1>
 
-        <p className="mt-3 text-gray-500">
-          {t('productPage.notFoundText')}
-        </p>
+        <p className="mt-3 text-gray-500">{t('productPage.notFoundText')}</p>
 
         <Link
           to="/products"

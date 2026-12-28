@@ -1,4 +1,3 @@
-
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -37,10 +36,7 @@ function Header() {
 
       {/* Main Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 px-4 py-4 sm:px-6">
-        <Link
-          to="/"
-          className="text-xl font-bold text-brand-black sm:text-2xl"
-        >
+        <Link to="/" className="text-xl font-bold text-brand-black sm:text-2xl">
           DeFacto
         </Link>
 

@@ -1,13 +1,21 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useAuthStore } from '../features/auth/store/authStore'
+import { useCheckoutDraftStore } from '../features/checkout/store/checkoutDraftStore'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 function AccountPage() {
   const { t } = useTranslation()
   const user = useAuthStore((state) => state.user)
   const logout = useAuthStore((state) => state.logout)
+  const clearDraft = useCheckoutDraftStore((state) => state.clearDraft)
   usePageTitle(t('account'))
+
+  const handleLogout = () => {
+    // The next person on this computer must not see the delivery details
+    clearDraft()
+    logout()
+  }
 
   // ProtectedRoute already guarantees a user; this narrows the type
   if (!user) {
@@ -41,7 +49,7 @@ function AccountPage() {
 
         <button
           type="button"
-          onClick={logout}
+          onClick={handleLogout}
           className="bg-brand-black px-6 py-3 text-white hover:bg-gray-800"
         >
           {t('accountPage.logout')}

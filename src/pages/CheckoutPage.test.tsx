@@ -1,13 +1,17 @@
-import { screen } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
 import type { UserEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { useAuthStore } from '../features/auth/store/authStore'
 import { useCartStore } from '../features/cart/store/cartStore'
 import { orderService } from '../features/checkout/services/orderService'
+import { useCheckoutDraftStore } from '../features/checkout/store/checkoutDraftStore'
 import { createCartItem } from '../test/cartItem'
 import { renderApp } from '../test/renderApp'
 
+const testUser = { id: 'u1', name: 'Test Shopper', email: 'shopper@example.com' }
+
 const fillForm = async (user: UserEvent) => {
-  await user.type(screen.getByLabelText('Full Name'), 'Test Shopper')
+  await user.type(await screen.findByLabelText('Full Name'), 'Test Shopper')
   await user.type(screen.getByLabelText('Email'), 'shopper@example.com')
   await user.type(screen.getByLabelText('Phone Number'), '0791234567')
   await user.type(screen.getByLabelText('City'), 'Ramallah')
@@ -28,7 +32,7 @@ describe('CheckoutPage', () => {
     useCartStore.getState().addItem(createCartItem())
     const user = renderApp('/checkout')
 
-    await user.click(getOrderButton())
+    await user.click(await screen.findByRole('button', { name: /Place Order/ }))
 
     expect(await screen.findByText('Enter your full name.')).toBeInTheDocument()
     expect(screen.getByText('Enter your city.')).toBeInTheDocument()
@@ -69,5 +73,30 @@ describe('CheckoutPage', () => {
 
     await user.click(getOrderButton())
     expect(await screen.findByText('Order number')).toBeInTheDocument()
+  })
+
+  it('keeps the typed details while the user logs in, and fills the empty ones', async () => {
+    useCartStore.getState().addItem(createCartItem())
+    const user = renderApp('/checkout')
+    await user.type(await screen.findByLabelText('City'), 'Ramallah')
+
+    await user.click(within(screen.getByRole('main')).getByRole('link', { name: 'Log In' }))
+    await screen.findByRole('heading', { name: 'Log In' })
+    act(() => useAuthStore.getState().setUser(testUser))
+
+    expect(await screen.findByLabelText('City')).toHaveValue('Ramallah')
+    expect(screen.getByLabelText('Full Name')).toHaveValue('Test Shopper')
+  })
+
+  it('forgets the details after an order', async () => {
+    useCartStore.getState().addItem(createCartItem())
+    const user = renderApp('/checkout')
+    await fillForm(user)
+    expect(useCheckoutDraftStore.getState().draft?.city).toBe('Ramallah')
+
+    await user.click(getOrderButton())
+
+    expect(await screen.findByText('Order number')).toBeInTheDocument()
+    expect(useCheckoutDraftStore.getState().draft).toBeNull()
   })
 })

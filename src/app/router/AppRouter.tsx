@@ -1,20 +1,23 @@
-
+import { lazy } from 'react'
 import { Routes, Route } from 'react-router'
 import AppLayout from '../../components/layout/AppLayout'
-import HomePage from '../../pages/HomePage'
-import ProductsPage from '../../pages/ProductsPage'
-import ProductDetailsPage from '../../pages/ProductDetailsPage'
-import NotFoundPage from '../../pages/NotFoundPage'
-import CartPage from '../../pages/CartPage'
-import WishlistPage from '../../pages/WishlistPage'
-import SearchPage from '../../pages/SearchPage'
-import LoginPage from '../../pages/LoginPage'
-import RegisterPage from '../../pages/RegisterPage'
-import AccountPage from '../../pages/AccountPage'
-import CheckoutPage from '../../pages/CheckoutPage'
-import OrderPage from '../../pages/OrderPage'
 import GuestRoute from '../../features/auth/components/GuestRoute'
 import ProtectedRoute from '../../features/auth/components/ProtectedRoute'
+import HomePage from '../../pages/HomePage'
+
+// Every other page is a separate file, downloaded on the first visit.
+// Home stays in the main file because most visits start there.
+const ProductsPage = lazy(() => import('../../pages/ProductsPage'))
+const ProductDetailsPage = lazy(() => import('../../pages/ProductDetailsPage'))
+const SearchPage = lazy(() => import('../../pages/SearchPage'))
+const WishlistPage = lazy(() => import('../../pages/WishlistPage'))
+const CartPage = lazy(() => import('../../pages/CartPage'))
+const CheckoutPage = lazy(() => import('../../pages/CheckoutPage'))
+const OrderPage = lazy(() => import('../../pages/OrderPage'))
+const LoginPage = lazy(() => import('../../pages/LoginPage'))
+const RegisterPage = lazy(() => import('../../pages/RegisterPage'))
+const AccountPage = lazy(() => import('../../pages/AccountPage'))
+const NotFoundPage = lazy(() => import('../../pages/NotFoundPage'))
 
 function AppRouter() {
   return (
@@ -22,12 +25,12 @@ function AppRouter() {
       <Route element={<AppLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/products" element={<ProductsPage />} />
-       <Route path="/cart" element={<CartPage />} />
+        <Route path="/products/:slug" element={<ProductDetailsPage />} />
+        <Route path="/search" element={<SearchPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/orders/:number" element={<OrderPage />} />
-        <Route path="/wishlist" element={<WishlistPage />} />
-        <Route path="/search" element={<SearchPage />} />
-        <Route path="/products/:slug" element={<ProductDetailsPage />} />
 
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<LoginPage />} />
