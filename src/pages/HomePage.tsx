@@ -5,12 +5,14 @@ import ErrorMessage from '../components/ui/ErrorMessage'
 import FeaturedCategories from '../features/products/components/FeaturedCategories'
 import ProductSection from '../features/products/components/ProductSection'
 import { productQueries } from '../features/products/services/productQueries'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600'
 const SECTION_SIZE = 4
 
 function HomePage() {
   const { t } = useTranslation()
+  usePageTitle()
 
   // These four requests run in parallel
   const categories = useQuery(productQueries.categories())

@@ -1,5 +1,8 @@
 
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
+import { formatPrice } from '../../../utils/formatPrice'
 import type { Product } from '../types/product'
 import ProductImageGallery from './ProductImageGallery'
 import { useCartStore } from '../../cart/store/cartStore'
@@ -9,7 +12,14 @@ interface ProductDetailsProps {
   product: Product
 }
 
+interface CartMessage {
+  wasAdded: boolean
+  // How many of the chosen color and size are in the cart now
+  count: number
+}
+
 function ProductDetails({ product }: ProductDetailsProps) {
+  const { t } = useTranslation()
   const addItem = useCartStore((state) => state.addItem)
 
   const [selectedColorId, setSelectedColorId] = useState(
@@ -28,6 +38,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
 
   const [selectedSize, setSelectedSize] = useState(initialSize)
   const [quantity, setQuantity] = useState(1)
+  const [cartMessage, setCartMessage] = useState<CartMessage | null>(null)
 
   const selectedVariant = product.variants.find(
     (variant) =>
@@ -53,6 +64,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
   const handleColorChange = (colorId: string) => {
     setSelectedColorId(colorId)
     setQuantity(1)
+    setCartMessage(null)
 
     const firstAvailableSize = product.sizes.find((size) =>
       product.variants.some(
@@ -71,6 +83,18 @@ function ProductDetails({ product }: ProductDetailsProps) {
       return
     }
 
+    const getCartQuantity = () =>
+      useCartStore
+        .getState()
+        .items.find(
+          (item) =>
+            item.productId === product.id &&
+            item.colorId === selectedColor.id &&
+            item.size === selectedSize,
+        )?.quantity ?? 0
+
+    const previousQuantity = getCartQuantity()
+
     addItem({
       productId: product.id,
       slug: product.slug,
@@ -84,7 +108,10 @@ function ProductDetails({ product }: ProductDetailsProps) {
       quantity,
       stock: selectedVariant.stock,
     })
-    
+
+    // The store never goes above the stock, so check what really changed
+    const count = getCartQuantity()
+    setCartMessage({ wasAdded: count > previousQuantity, count })
   }
 
   return (
@@ -105,13 +132,13 @@ function ProductDetails({ product }: ProductDetailsProps) {
         {/* Price */}
         <div className="flex items-center gap-3">
           <span className="text-xl font-semibold">
-            ${product.price.toFixed(2)}
+            <bdi>{formatPrice(product.price)}</bdi>
           </span>
 
           {product.compareAtPrice !== undefined &&
             product.compareAtPrice > product.price && (
               <span className="text-base text-gray-400 line-through">
-                ${product.compareAtPrice.toFixed(2)}
+                <bdi>{formatPrice(product.compareAtPrice)}</bdi>
               </span>
             )}
         </div>
@@ -123,7 +150,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
 
         {/* Color Selection */}
         <div className="space-y-3">
-          <h2 className="text-sm font-semibold">Select Color</h2>
+          <h2 className="text-sm font-semibold">{t('productPage.selectColor')}</h2>
 
           <div className="flex flex-wrap gap-3">
             {product.colors.map((color) => (
@@ -131,7 +158,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
                 key={color.id}
                 type="button"
                 onClick={() => handleColorChange(color.id)}
-                aria-label={`Select ${color.name}`}
+                aria-label={t('productPage.colorOption', { color: color.name })}
                 aria-pressed={selectedColorId === color.id}
                 className={`flex items-center gap-2 border p-2 text-sm ${
                   selectedColorId === color.id
@@ -151,7 +178,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
 
         {/* Size Selection */}
         <div className="space-y-3">
-          <h2 className="text-sm font-semibold">Select Size</h2>
+          <h2 className="text-sm font-semibold">{t('productPage.selectSize')}</h2>
 
           <div className="flex flex-wrap gap-2">
             {product.sizes.map((size) => {
@@ -165,6 +192,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
                   onClick={() => {
                     setSelectedSize(size)
                     setQuantity(1)
+                    setCartMessage(null)
                   }}
                   aria-pressed={selectedSize === size}
                   className={`border px-4 py-2 text-sm ${
@@ -183,13 +211,13 @@ function ProductDetails({ product }: ProductDetailsProps) {
         {/* Stock Status */}
         <p className="text-sm">
           {isAvailable
-            ? `${stock} items available`
-            : 'This color and size combination is out of stock.'}
+            ? t('productPage.available', { count: stock })
+            : t('productPage.outOfStock')}
         </p>
 
         {/* Quantity */}
         <div className="space-y-3">
-          <h2 className="text-sm font-semibold">Quantity</h2>
+          <h2 className="text-sm font-semibold">{t('productPage.quantity')}</h2>
 
           <div className="flex items-center gap-4">
             <button
@@ -199,7 +227,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
                 setQuantity((previous) => previous - 1)
               }
               className="h-10 w-10 border border-gray-300 disabled:opacity-30"
-              aria-label="Decrease quantity"
+              aria-label={t('productPage.decrease')}
             >
               -
             </button>
@@ -217,7 +245,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
                 )
               }
               className="h-10 w-10 border border-gray-300 disabled:opacity-30"
-              aria-label="Increase quantity"
+              aria-label={t('productPage.increase')}
             >
               +
             </button>
@@ -232,7 +260,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
             disabled={!isAvailable}
             className="flex-1 bg-brand-black py-4 text-sm font-semibold text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:bg-gray-400"
           >
-            Add to Cart
+            {t('productPage.addToCart')}
           </button>
 
           <WishlistButton
@@ -241,6 +269,23 @@ function ProductDetails({ product }: ProductDetailsProps) {
             iconSize={20}
             className="flex w-14 items-center justify-center border border-gray-300 hover:border-brand-black"
           />
+        </div>
+
+        {/* Always rendered: screen readers only announce changes inside an existing status */}
+        <div role="status">
+          {cartMessage && (
+            <div className="flex flex-wrap items-center justify-between gap-3 border border-gray-300 p-4 text-sm">
+              <p>
+                {t(cartMessage.wasAdded ? 'productPage.added' : 'productPage.cartFull', {
+                  count: cartMessage.count,
+                })}
+              </p>
+
+              <Link to="/cart" className="font-semibold underline">
+                {t('productPage.viewCart')}
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </div>

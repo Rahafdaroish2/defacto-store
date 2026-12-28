@@ -28,7 +28,7 @@ function ProductSection({ title, products, viewAllHref }: ProductSectionProps) {
         </h2>
 
         {viewAllHref && (
-          <Link to={viewAllHref} className="text-sm font-medium underline hover:text-gray-600">
+          <Link to={viewAllHref} className="py-2 text-sm font-medium underline hover:text-gray-600">
             {t('homePage.viewAll')}
           </Link>
         )}

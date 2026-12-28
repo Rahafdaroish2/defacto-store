@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router'
 import FormField from '../../../components/ui/FormField'
+import { usePageTitle } from '../../../hooks/usePageTitle'
 import { AuthError, authService } from '../services/authService'
 import { useAuthStore } from '../store/authStore'
 import type { RegisterValues } from '../types/auth'
@@ -23,6 +24,7 @@ function AuthForm({ mode }: AuthFormProps) {
   const [errors, setErrors] = useState<FieldErrors>({})
 
   const isRegister = mode === 'register'
+  usePageTitle(t(`auth.${mode}.title`))
 
   const mutation = useMutation({
     mutationFn: (values: RegisterValues) =>

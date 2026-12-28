@@ -49,13 +49,15 @@ function Header() {
           <Link to="/products">{t('shop')}</Link>
         </nav>
 
-        <div className="flex items-center gap-3 sm:gap-5">
+        {/* 40px targets are easy to tap; the negative margin keeps the icons aligned with the page */}
+        <div className="-me-2.5 flex items-center">
           <button
             ref={searchButtonRef}
             type="button"
             aria-label={t('search')}
             aria-expanded={isSearchOpen}
             onClick={() => setIsSearchOpen((previous) => !previous)}
+            className="flex size-10 items-center justify-center"
           >
             <Search size={20} />
           </button>
@@ -64,6 +66,7 @@ function Header() {
           <Link
             to="/account"
             aria-label={userName ? `${t('account')}: ${userName}` : t('auth.login.title')}
+            className="flex size-10 items-center justify-center"
           >
             <UserRound size={20} className={userName ? 'fill-current' : undefined} />
           </Link>
@@ -71,12 +74,12 @@ function Header() {
           <Link
             to="/wishlist"
             aria-label={`${t('wishlist')}: ${wishlistCount}`}
-            className="relative"
+            className="relative flex size-10 items-center justify-center"
           >
             <Heart size={20} />
 
             {wishlistCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-cyan px-1 text-[10px] font-bold text-white">
+              <span className="absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-cyan px-1 text-[10px] font-bold text-brand-black">
                 {wishlistCount}
               </span>
             )}
@@ -85,12 +88,12 @@ function Header() {
           <Link
             to="/cart"
             aria-label={`${t('cart')}: ${cartCount}`}
-            className="relative"
+            className="relative flex size-10 items-center justify-center"
           >
             <ShoppingBag size={20} />
 
             {cartCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-cyan px-1 text-[10px] font-bold text-white">
+              <span className="absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-cyan px-1 text-[10px] font-bold text-brand-black">
                 {cartCount}
               </span>
             )}
@@ -99,7 +102,7 @@ function Header() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="text-sm font-semibold"
+            className="flex size-10 items-center justify-center text-sm font-semibold"
             aria-label={isArabic ? 'Switch to English' : 'التبديل إلى العربية'}
           >
             {isArabic ? 'EN' : 'AR'}

@@ -5,6 +5,7 @@ import ErrorMessage from '../components/ui/ErrorMessage'
 import { useAuthStore } from '../features/auth/store/authStore'
 import OrderDetails from '../features/checkout/components/OrderDetails'
 import { orderQueries } from '../features/checkout/services/orderQueries'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function OrderPage() {
   const { t } = useTranslation()
@@ -18,6 +19,10 @@ function OrderPage() {
     isLoadingError,
     refetch,
   } = useQuery(orderQueries.detail(number, user?.id ?? null))
+
+  const isMissing = !order && !isPending && !isLoadingError
+  const orderTitle = order ? `${t('orderPage.number')} ${order.number}` : undefined
+  usePageTitle(isMissing ? t('orderPage.notFoundTitle') : orderTitle)
 
   if (isPending) {
     return (

@@ -1,11 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useAuthStore } from '../features/auth/store/authStore'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function AccountPage() {
   const { t } = useTranslation()
   const user = useAuthStore((state) => state.user)
   const logout = useAuthStore((state) => state.logout)
+  usePageTitle(t('account'))
 
   // ProtectedRoute already guarantees a user; this narrows the type
   if (!user) {

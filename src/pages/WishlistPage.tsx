@@ -6,9 +6,11 @@ import ProductCard from '../features/products/components/ProductCard'
 import ProductGridSkeleton from '../features/products/components/ProductGridSkeleton'
 import { productQueries } from '../features/products/services/productQueries'
 import { useWishlistStore } from '../features/wishlist/store/wishlistStore'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function WishlistPage() {
   const { t } = useTranslation()
+  usePageTitle(t('wishlistPage.title'))
 
   const productIds = useWishlistStore((state) => state.productIds)
   const removeFromWishlist = useWishlistStore((state) => state.removeFromWishlist)
