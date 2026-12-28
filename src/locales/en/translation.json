@@ -84,6 +84,40 @@
     "errorText": "We couldn't load this content. Please try again.",
     "retry": "Try Again"
   },
+  "auth": {
+    "name": "Full Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "submitting": "Please wait…",
+    "demoNotice": "Demo store: accounts are saved in this browser only. Do not use a real password.",
+    "login": {
+      "title": "Log In",
+      "submit": "Log In",
+      "switchText": "Don't have an account?",
+      "switchLink": "Create one"
+    },
+    "register": {
+      "title": "Create Account",
+      "submit": "Create Account",
+      "switchText": "Already have an account?",
+      "switchLink": "Log in"
+    },
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter a valid email, such as name@example.com.",
+      "password": "Enter your password.",
+      "passwordLength": "Use at least {{min}} characters.",
+      "confirmPassword": "The two passwords do not match.",
+      "email-taken": "An account with this email already exists. Log in instead.",
+      "invalid-credentials": "The email or password is incorrect.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "accountPage": {
+    "greeting": "Hello, {{name}}",
+    "logout": "Log Out"
+  },
   "footer": {
     "description": "Discover fashion for every moment.",
     "customerService": "Customer Service",

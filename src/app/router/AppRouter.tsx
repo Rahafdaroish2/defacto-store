@@ -8,6 +8,11 @@ import NotFoundPage from '../../pages/NotFoundPage'
 import CartPage from '../../pages/CartPage'
 import WishlistPage from '../../pages/WishlistPage'
 import SearchPage from '../../pages/SearchPage'
+import LoginPage from '../../pages/LoginPage'
+import RegisterPage from '../../pages/RegisterPage'
+import AccountPage from '../../pages/AccountPage'
+import GuestRoute from '../../features/auth/components/GuestRoute'
+import ProtectedRoute from '../../features/auth/components/ProtectedRoute'
 
 function AppRouter() {
   return (
@@ -19,6 +24,16 @@ function AppRouter() {
         <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/products/:slug" element={<ProductDetailsPage />} />
+
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/account" element={<AccountPage />} />
+        </Route>
+
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
