@@ -2,11 +2,13 @@ import { useId } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import ProductCard from './ProductCard'
+import ProductGridSkeleton from './ProductGridSkeleton'
 import type { Product } from '../types/product'
 
 interface ProductSectionProps {
   title: string
-  products: Product[]
+  // undefined while loading
+  products: Product[] | undefined
   viewAllHref?: string
 }
 
@@ -14,7 +16,7 @@ function ProductSection({ title, products, viewAllHref }: ProductSectionProps) {
   const { t } = useTranslation()
   const headingId = useId()
 
-  if (products.length === 0) {
+  if (products?.length === 0) {
     return null
   }
 
@@ -32,11 +34,15 @@ function ProductSection({ title, products, viewAllHref }: ProductSectionProps) {
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      {products ? (
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      ) : (
+        <ProductGridSkeleton />
+      )}
     </section>
   )
 }

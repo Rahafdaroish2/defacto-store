@@ -1,8 +1,10 @@
+import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import ErrorMessage from '../components/ui/ErrorMessage'
 import FeaturedCategories from '../features/products/components/FeaturedCategories'
 import ProductSection from '../features/products/components/ProductSection'
-import { productService } from '../features/products/services/productService'
+import { productQueries } from '../features/products/services/productQueries'
 
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600'
 const SECTION_SIZE = 4
@@ -10,10 +12,15 @@ const SECTION_SIZE = 4
 function HomePage() {
   const { t } = useTranslation()
 
-  const categories = productService.getCategories()
-  const featured = productService.getFeatured().slice(0, SECTION_SIZE)
-  const newArrivals = productService.getNewArrivals().slice(0, SECTION_SIZE)
-  const bestSellers = productService.getBestSellers().slice(0, SECTION_SIZE)
+  // These four requests run in parallel
+  const categories = useQuery(productQueries.categories())
+  const featured = useQuery(productQueries.featured())
+  const newArrivals = useQuery(productQueries.newArrivals())
+  const bestSellers = useQuery(productQueries.bestSellers())
+
+  const failedQueries = [categories, featured, newArrivals, bestSellers].filter(
+    (query) => query.isLoadingError,
+  )
 
   return (
     <>
@@ -40,11 +47,28 @@ function HomePage() {
         </div>
       </section>
 
-      <FeaturedCategories categories={categories} />
+      {failedQueries.length > 0 ? (
+        // One message for the page, instead of one per section
+        <ErrorMessage onRetry={() => failedQueries.forEach((query) => void query.refetch())} />
+      ) : (
+        <>
+          <FeaturedCategories categories={categories.data} />
 
-      <ProductSection title={t('homePage.featured')} products={featured} viewAllHref="/products" />
-      <ProductSection title={t('homePage.newArrivals')} products={newArrivals} />
-      <ProductSection title={t('homePage.bestSellers')} products={bestSellers} />
+          <ProductSection
+            title={t('homePage.featured')}
+            products={featured.data?.slice(0, SECTION_SIZE)}
+            viewAllHref="/products"
+          />
+          <ProductSection
+            title={t('homePage.newArrivals')}
+            products={newArrivals.data?.slice(0, SECTION_SIZE)}
+          />
+          <ProductSection
+            title={t('homePage.bestSellers')}
+            products={bestSellers.data?.slice(0, SECTION_SIZE)}
+          />
+        </>
+      )}
     </>
   )
 }

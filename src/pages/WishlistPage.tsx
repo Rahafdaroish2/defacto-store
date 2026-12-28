@@ -1,7 +1,10 @@
+import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import ErrorMessage from '../components/ui/ErrorMessage'
 import ProductCard from '../features/products/components/ProductCard'
-import { productService } from '../features/products/services/productService'
+import ProductGridSkeleton from '../features/products/components/ProductGridSkeleton'
+import { productQueries } from '../features/products/services/productQueries'
 import { useWishlistStore } from '../features/wishlist/store/wishlistStore'
 
 function WishlistPage() {
@@ -11,7 +14,24 @@ function WishlistPage() {
   const removeFromWishlist = useWishlistStore((state) => state.removeFromWishlist)
   const clearWishlist = useWishlistStore((state) => state.clearWishlist)
 
-  const products = productService.getByIds(productIds)
+  const { data, isLoading, isLoadingError, refetch } = useQuery(productQueries.byIds(productIds))
+
+  // Filter by the store as well, so a removed product disappears without waiting for a request
+  const products = data?.filter((product) => productIds.includes(product.id)) ?? []
+
+  if (isLoading) {
+    return (
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <h1 className="mb-8 text-3xl font-bold">{t('wishlistPage.title')}</h1>
+
+        <ProductGridSkeleton count={productIds.length} />
+      </section>
+    )
+  }
+
+  if (isLoadingError) {
+    return <ErrorMessage onRetry={() => void refetch()} />
+  }
 
   if (products.length === 0) {
     return (
