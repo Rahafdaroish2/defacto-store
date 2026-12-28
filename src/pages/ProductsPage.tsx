@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import ErrorMessage from '../components/ui/ErrorMessage'
 import Pagination from '../components/ui/Pagination'
+import DepartmentFilter from '../features/products/components/DepartmentFilter'
 import ProductCard from '../features/products/components/ProductCard'
 import ProductFiltersPanel from '../features/products/components/ProductFiltersPanel'
 import ProductGridSkeleton from '../features/products/components/ProductGridSkeleton'
@@ -23,7 +24,7 @@ function ProductsPage() {
   if (!options) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <ProductGridSkeleton count={6} />
+        <ProductGridSkeleton count={12} />
       </section>
     )
   }
@@ -40,6 +41,7 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
   const {
     filters,
     activeFilterCount,
+    setDepartment,
     setCategory,
     setMaxPrice,
     setSort,
@@ -49,9 +51,14 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
     getPageHref,
   } = useProductFilters(options)
 
-  const title = filters.category
-    ? t(`categories.${filters.category}`, { defaultValue: filters.category })
-    : t('productsPage.title')
+  // "Women – Dresses", or only the part that is chosen
+  const title =
+    [
+      filters.department && t(`departments.${filters.department}`),
+      filters.category && t(`categories.${filters.category}`, { defaultValue: filters.category }),
+    ]
+      .filter(Boolean)
+      .join(' – ') || t('productsPage.title')
   usePageTitle(title)
 
   const {
@@ -69,6 +76,8 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
 
         <p className="mt-2 text-sm text-gray-500">{t('productsPage.subtitle')}</p>
       </div>
+
+      <DepartmentFilter value={filters.department} onChange={setDepartment} />
 
       {/* Products Toolbar */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-y border-gray-200 py-4">
@@ -119,7 +128,7 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
       {/* Products Grid */}
       {isLoadingError && <ErrorMessage onRetry={() => void refetch()} />}
 
-      {!list && !isLoadingError && <ProductGridSkeleton count={6} />}
+      {!list && !isLoadingError && <ProductGridSkeleton count={12} />}
 
       {list && list.products.length > 0 && (
         <div

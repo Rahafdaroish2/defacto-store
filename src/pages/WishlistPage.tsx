@@ -7,9 +7,11 @@ import ProductGridSkeleton from '../features/products/components/ProductGridSkel
 import { productQueries } from '../features/products/services/productQueries'
 import { useWishlistStore } from '../features/wishlist/store/wishlistStore'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useLocalizedText } from '../utils/localizedText'
 
 function WishlistPage() {
   const { t } = useTranslation()
+  const localize = useLocalizedText()
   usePageTitle(t('wishlistPage.title'))
 
   const productIds = useWishlistStore((state) => state.productIds)
@@ -77,7 +79,7 @@ function WishlistPage() {
             <button
               type="button"
               onClick={() => removeFromWishlist(product.id)}
-              aria-label={t('wishlistPage.removeProduct', { name: product.name })}
+              aria-label={t('wishlistPage.removeProduct', { name: localize(product.name) })}
               className="text-sm text-red-600 hover:underline"
             >
               {t('wishlistPage.remove')}

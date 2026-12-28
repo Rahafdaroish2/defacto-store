@@ -16,6 +16,19 @@ it('updates the count and the total with the quantity', async () => {
   expect(screen.getAllByText('$40.00')).toHaveLength(3)
 })
 
+it('shows translated names, and still reads carts saved with plain text', async () => {
+  const { addItem } = useCartStore.getState()
+  addItem(createCartItem({ name: { en: 'Red Dress', ar: 'فستان أحمر' } }))
+  addItem(createCartItem({ productId: 'p2', name: 'Old Shirt' }))
+  const user = renderApp('/cart')
+  expect(await screen.findByRole('link', { name: 'Red Dress' })).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'التبديل إلى العربية' }))
+
+  expect(await screen.findByRole('link', { name: 'فستان أحمر' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Old Shirt' })).toBeInTheDocument()
+})
+
 it('switches to Arabic: text, plural, direction and saved language', async () => {
   useCartStore.getState().addItem(createCartItem({ quantity: 2 }))
   const user = renderApp('/cart')

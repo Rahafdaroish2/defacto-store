@@ -5,9 +5,11 @@ import ErrorMessage from '../components/ui/ErrorMessage'
 import { productQueries } from '../features/products/services/productQueries'
 import ProductDetails from '../features/products/components/ProductDetails'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useLocalizedText } from '../utils/localizedText'
 
 function ProductDetailsPage() {
   const { t } = useTranslation()
+  const localize = useLocalizedText()
   const { slug = '' } = useParams()
 
   const {
@@ -18,7 +20,8 @@ function ProductDetailsPage() {
   } = useQuery(productQueries.detail(slug))
 
   const isMissing = !product && !isPending && !isLoadingError
-  usePageTitle(isMissing ? t('productPage.notFoundTitle') : product?.name)
+  const productName = product ? localize(product.name) : undefined
+  usePageTitle(isMissing ? t('productPage.notFoundTitle') : productName)
 
   if (isPending) {
     return (

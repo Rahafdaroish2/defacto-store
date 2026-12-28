@@ -1,6 +1,11 @@
 import { useLocation, useSearchParams } from 'react-router'
-import { PRODUCT_SORTS } from '../types/productFilters'
-import type { ProductFilterOptions, ProductFilters, ProductSort } from '../types/productFilters'
+import { DEPARTMENT_FILTERS, PRODUCT_SORTS } from '../types/productFilters'
+import type {
+  DepartmentFilter,
+  ProductFilterOptions,
+  ProductFilters,
+  ProductSort,
+} from '../types/productFilters'
 
 // The URL is the only source of truth for the listing. Values are validated on read,
 // because anyone can edit the address bar.
@@ -15,6 +20,7 @@ export function useProductFilters(options: ProductFilterOptions) {
   const pageParam = Number(searchParams.get('page') || 1)
 
   const filters: ProductFilters = {
+    department: DEPARTMENT_FILTERS.find((id) => id === searchParams.get('department')) ?? '',
     category: options.categories.includes(categoryParam) ? categoryParam : '',
     colors: options.colors.map((color) => color.id).filter((id) => colorParams.includes(id)),
     sizes: options.sizes.filter((size) => sizeParams.includes(size)),
@@ -66,6 +72,19 @@ export function useProductFilters(options: ProductFilterOptions) {
   return {
     filters,
     activeFilterCount,
+    // Categories and sizes differ between departments, so keeping them could show an empty page
+    setDepartment: (department: DepartmentFilter | '') => {
+      updateParams((params) => {
+        params.delete('category')
+        params.delete('size')
+
+        if (department) {
+          params.set('department', department)
+        } else {
+          params.delete('department')
+        }
+      })
+    },
     setCategory: (category: string) => setOrDelete('category', category),
     setMaxPrice: (price: number) =>
       setOrDelete('maxPrice', price < options.maxPrice ? String(price) : ''),
@@ -73,7 +92,7 @@ export function useProductFilters(options: ProductFilterOptions) {
     toggleColor: (colorId: string) => toggleValue('color', colorId),
     toggleSize: (size: string) => toggleValue('size', size),
 
-    // Keeps the chosen sort
+    // Keeps the department and the chosen sort
     clearFilters: () => {
       updateParams((params) => {
         for (const key of ['category', 'color', 'size', 'maxPrice']) {

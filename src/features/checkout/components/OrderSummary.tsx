@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { formatPrice } from '../../../utils/formatPrice'
+import { useLocalizedText } from '../../../utils/localizedText'
 import type { CartItem } from '../../cart/types/cart'
 import type { OrderTotals } from '../types/order'
 import { FREE_SHIPPING_FROM } from '../utils/orderTotals'
@@ -12,6 +13,7 @@ interface OrderSummaryProps {
 
 function OrderSummary({ items, totals, showShippingHint = false }: OrderSummaryProps) {
   const { t } = useTranslation()
+  const localize = useLocalizedText()
 
   return (
     <aside className="h-fit border border-gray-200 p-6">
@@ -23,9 +25,9 @@ function OrderSummary({ items, totals, showShippingHint = false }: OrderSummaryP
             <img src={item.image} alt="" className="h-20 w-16 object-cover" />
 
             <div className="min-w-0 flex-1 text-sm">
-              <p className="font-medium">{item.name}</p>
+              <p className="font-medium">{localize(item.name)}</p>
               <p className="mt-1 text-gray-500">
-                {item.colorName} · {item.size}
+                {localize(item.colorName)} · <bdi>{item.size}</bdi>
               </p>
               <p className="mt-1 text-gray-500">
                 {t('checkout.quantity', { quantity: item.quantity })}

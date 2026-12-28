@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocalizedText } from '../../../utils/localizedText'
 import type { ProductFilterOptions, ProductFilters } from '../types/productFilters'
 
 interface ProductFiltersPanelProps {
@@ -22,6 +23,7 @@ function ProductFiltersPanel({
   onClear,
 }: ProductFiltersPanelProps) {
   const { t } = useTranslation()
+  const localize = useLocalizedText()
 
   // While dragging, the price is only a draft. It goes to the URL on release,
   // so one drag is one URL update instead of dozens.
@@ -101,7 +103,7 @@ function ProductFiltersPanel({
                 style={{ backgroundColor: color.hex }}
               />
 
-              {color.name}
+              {localize(color.name)}
             </label>
           ))}
         </div>

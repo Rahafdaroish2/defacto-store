@@ -28,13 +28,22 @@
     "bestSellers": "Best Sellers",
     "viewAll": "View All"
   },
+  "departments": {
+    "women": "Women",
+    "men": "Men",
+    "kids": "Kids",
+    "girls": "Girls",
+    "boys": "Boys"
+  },
   "categories": {
     "t-shirts": "T-Shirts",
     "hoodies": "Hoodies",
     "jeans": "Jeans",
     "jackets": "Jackets",
     "dresses": "Dresses",
-    "shirts": "Shirts"
+    "shirts": "Shirts",
+    "trousers": "Trousers",
+    "knitwear": "Knitwear"
   },
   "searchPage": {
     "title": "Search",
@@ -70,7 +79,9 @@
       "biggest-discount": "Biggest Discount"
     },
     "emptyTitle": "No products match your filters",
-    "emptyText": "Try a higher price, or remove a color or size."
+    "emptyText": "Try a higher price, or remove a color or size.",
+    "departments": "Departments",
+    "allDepartments": "All"
   },
   "pagination": {
     "label": "Pages",

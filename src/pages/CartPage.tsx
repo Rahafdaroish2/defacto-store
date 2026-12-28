@@ -5,9 +5,11 @@ import { useCartStore } from '../features/cart/store/cartStore'
 import { getOrderTotals } from '../features/checkout/utils/orderTotals'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { formatPrice } from '../utils/formatPrice'
+import { useLocalizedText } from '../utils/localizedText'
 
 function CartPage() {
   const { t } = useTranslation()
+  const localize = useLocalizedText()
   usePageTitle(t('cart'))
 
   const items = useCartStore((state) => state.items)
@@ -42,24 +44,27 @@ function CartPage() {
         <div className="space-y-6 lg:col-span-2">
           {items.map((item) => (
             <article key={item.id} className="flex gap-4 border-b border-gray-200 pb-6">
-              <img src={item.image} alt={item.name} className="h-36 w-28 object-cover" />
+              <img src={item.image} alt={localize(item.name)} className="h-36 w-28 object-cover" />
 
               <div className="flex-1 space-y-2">
                 <Link to={`/products/${item.slug}`} className="font-semibold hover:underline">
-                  {item.name}
+                  {localize(item.name)}
                 </Link>
 
                 <p className="text-sm text-gray-500">
-                  {t('cartPage.color', { color: item.colorName })}
+                  {t('cartPage.color', { color: localize(item.colorName) })}
                 </p>
 
-                <p className="text-sm text-gray-500">{t('cartPage.size', { size: item.size })}</p>
+                {/* The invisible isolate marks keep "4-5Y" from turning into "5Y-4" in Arabic */}
+                <p className="text-sm text-gray-500">
+                  {t('cartPage.size', { size: `\u2068${item.size}\u2069` })}
+                </p>
 
                 <QuantitySelector
                   quantity={item.quantity}
                   max={item.stock}
-                  decreaseLabel={t('cartPage.decrease', { name: item.name })}
-                  increaseLabel={t('cartPage.increase', { name: item.name })}
+                  decreaseLabel={t('cartPage.decrease', { name: localize(item.name) })}
+                  increaseLabel={t('cartPage.increase', { name: localize(item.name) })}
                   onChange={(quantity) => updateQuantity(item.id, quantity)}
                 />
 
@@ -70,7 +75,7 @@ function CartPage() {
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
-                  aria-label={t('cartPage.removeProduct', { name: item.name })}
+                  aria-label={t('cartPage.removeProduct', { name: localize(item.name) })}
                   className="py-2 text-sm text-red-600 hover:underline"
                 >
                   {t('cartPage.remove')}

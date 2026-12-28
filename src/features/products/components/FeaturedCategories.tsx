@@ -16,9 +16,9 @@ function FeaturedCategories({ categories }: FeaturedCategoriesProps) {
         {t('homePage.categories')}
       </h2>
 
-      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
         {!categories &&
-          Array.from({ length: 6 }, (_, index) => (
+          Array.from({ length: 8 }, (_, index) => (
             <li key={index} aria-hidden="true" className="animate-pulse">
               <div className="aspect-square bg-gray-200" />
               <div className="mx-auto mt-3 h-5 w-1/2 bg-gray-200" />
