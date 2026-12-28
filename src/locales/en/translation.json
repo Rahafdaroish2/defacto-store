@@ -78,6 +78,12 @@
     "next": "Next",
     "page": "Page {{page}}"
   },
+  "request": {
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "errorText": "We couldn't load this content. Please try again.",
+    "retry": "Try Again"
+  },
   "footer": {
     "description": "Discover fashion for every moment.",
     "customerService": "Customer Service",
