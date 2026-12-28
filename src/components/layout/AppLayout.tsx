@@ -7,15 +7,16 @@ import Footer from './Footer'
 
 function AppLayout() {
   const { i18n } = useTranslation()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const navigationType = useNavigationType()
 
-  // Start new pages at the top; Back/Forward (POP) keeps the browser's position
+  // Start new pages at the top. Back/Forward (POP) keeps the browser's position,
+  // and filter changes (REPLACE) must not move the user.
   useEffect(() => {
     if (navigationType === 'PUSH') {
       window.scrollTo(0, 0)
     }
-  }, [pathname, navigationType])
+  }, [pathname, search, navigationType])
 
   useEffect(() => {
     const direction = i18n.language === 'ar' ? 'rtl' : 'ltr'
