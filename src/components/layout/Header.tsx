@@ -1,0 +1,95 @@
+
+import { Link } from 'react-router'
+import { useTranslation } from 'react-i18next'
+import { Search, UserRound, Heart, ShoppingBag } from 'lucide-react'
+import { useCartStore } from '../../features/cart/store/cartStore'
+import { useWishlistStore } from '../../features/wishlist/store/wishlistStore'
+
+function Header() {
+  const { t, i18n } = useTranslation()
+
+  const cartCount = useCartStore((state) =>
+    state.items.reduce((total, item) => total + item.quantity, 0),
+  )
+
+  const wishlistCount = useWishlistStore((state) => state.productIds.length)
+
+  const isArabic = i18n.language === 'ar'
+
+  const toggleLanguage = () => {
+    void i18n.changeLanguage(isArabic ? 'en' : 'ar')
+  }
+
+  return (
+    <header>
+      {/* Announcement Bar */}
+      <div className="bg-brand-black px-3 py-2 text-center text-xs text-brand-white sm:text-sm">
+        {t('announcement')}
+      </div>
+
+      {/* Main Navigation */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 px-4 py-4 sm:px-6">
+        <Link
+          to="/"
+          className="text-xl font-bold text-brand-black sm:text-2xl"
+        >
+          DeFacto
+        </Link>
+
+        <nav className="order-3 flex w-full items-center justify-center gap-6 border-t border-gray-200 pt-3 md:order-none md:w-auto md:border-0 md:pt-0">
+          <Link to="/">{t('home')}</Link>
+          <Link to="/products">{t('shop')}</Link>
+        </nav>
+
+        <div className="flex items-center gap-3 sm:gap-5">
+          <button type="button" aria-label={t('search')}>
+            <Search size={20} />
+          </button>
+
+          <button type="button" aria-label={t('account')}>
+            <UserRound size={20} />
+          </button>
+
+          <Link
+            to="/wishlist"
+            aria-label={`${t('wishlist')}: ${wishlistCount}`}
+            className="relative"
+          >
+            <Heart size={20} />
+
+            {wishlistCount > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-cyan px-1 text-[10px] font-bold text-white">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
+
+          <Link
+            to="/cart"
+            aria-label={`${t('cart')}: ${cartCount}`}
+            className="relative"
+          >
+            <ShoppingBag size={20} />
+
+            {cartCount > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-cyan px-1 text-[10px] font-bold text-white">
+                {cartCount}
+              </span>
+            )}
+          </Link>
+
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="text-sm font-semibold"
+            aria-label={isArabic ? 'Switch to English' : 'التبديل إلى العربية'}
+          >
+            {isArabic ? 'EN' : 'AR'}
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+export default Header

@@ -1,1 +1,10 @@
 @import 'tailwindcss';
+@theme {
+  /* Brand colors */
+  --color-brand-black: #000000;
+  --color-brand-white: #ffffff;
+
+  /* Digital accent colors */
+  --color-brand-cyan: #00abc2;
+  --color-brand-gold: #a08521;
+}

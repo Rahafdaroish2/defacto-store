@@ -1,0 +1,38 @@
+
+export interface ProductColor {
+  id: string
+  name: string
+  hex: string
+}
+
+export interface ProductVariant {
+  id: string
+  colorId: string
+  size: string
+  stock: number
+}
+
+export interface Product {
+  id: string
+  slug: string
+  name: string
+  description: string
+
+  price: number
+  compareAtPrice?: number
+
+  category: string
+
+  images: string[]
+
+  colors: ProductColor[]
+  sizes: string[]
+  variants: ProductVariant[]
+
+  rating?: number
+  reviewCount?: number
+
+  isFeatured: boolean
+  isNew: boolean
+  isBestSeller: boolean
+}

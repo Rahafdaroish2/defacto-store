@@ -1,0 +1,33 @@
+
+{
+  "announcement": "Special Offers — Discover Our New Collection",
+  "home": "Home",
+  "shop": "Shop",
+  "search": "Search",
+  "account": "My Account",
+  "wishlist": "Wishlist",
+  "cart": "Shopping Cart",
+  "wishlistPage": {
+    "title": "My Wishlist",
+    "count_one": "{{count}} saved product",
+    "count_other": "{{count}} saved products",
+    "empty": "Your wishlist is currently empty.",
+    "browseProducts": "Browse Products",
+    "clear": "Clear Wishlist",
+    "remove": "Remove",
+    "addProduct": "Add {{name}} to wishlist",
+    "removeProduct": "Remove {{name}} from wishlist"
+  },
+  "footer": {
+    "description": "Discover fashion for every moment.",
+    "customerService": "Customer Service",
+    "contactUs": "Contact Us",
+    "faq": "FAQ",
+    "shippingReturns": "Shipping & Returns",
+    "aboutUs": "About Us",
+    "ourStory": "Our Story",
+    "careers": "Careers",
+    "privacyPolicy": "Privacy Policy",
+    "copyright": "© 2026 DeFacto Store. All rights reserved."
+  }
+}
