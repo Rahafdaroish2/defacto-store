@@ -8,10 +8,10 @@ on:
 permissions:
   contents: read
 
-# A new push cancels the older run of the same branch
+# A new push cancels the older run of the same branch, but never a deployment
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   checks:
@@ -42,3 +42,41 @@ jobs:
           name: test-results
           path: test-results
           if-no-files-found: ignore
+
+  # Publishes main to GitHub Pages, only after every check passed
+  deploy:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build -- --base=/defacto-store/
+
+      # GitHub Pages shows 404.html for unknown paths. As a copy of the app,
+      # it lets links such as /products open the right page.
+      - run: cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
