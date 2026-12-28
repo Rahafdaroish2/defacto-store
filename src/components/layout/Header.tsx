@@ -1,12 +1,17 @@
 
+import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Search, UserRound, Heart, ShoppingBag } from 'lucide-react'
+import SearchForm from '../../features/products/components/SearchForm'
 import { useCartStore } from '../../features/cart/store/cartStore'
 import { useWishlistStore } from '../../features/wishlist/store/wishlistStore'
 
 function Header() {
   const { t, i18n } = useTranslation()
+
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const searchButtonRef = useRef<HTMLButtonElement>(null)
 
   const cartCount = useCartStore((state) =>
     state.items.reduce((total, item) => total + item.quantity, 0),
@@ -42,7 +47,13 @@ function Header() {
         </nav>
 
         <div className="flex items-center gap-3 sm:gap-5">
-          <button type="button" aria-label={t('search')}>
+          <button
+            ref={searchButtonRef}
+            type="button"
+            aria-label={t('search')}
+            aria-expanded={isSearchOpen}
+            onClick={() => setIsSearchOpen((previous) => !previous)}
+          >
             <Search size={20} />
           </button>
 
@@ -88,6 +99,21 @@ function Header() {
           </button>
         </div>
       </div>
+
+      {/* Search Bar */}
+      {isSearchOpen && (
+        <div
+          className="border-b border-gray-200 px-4 py-4 sm:px-6"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              setIsSearchOpen(false)
+              searchButtonRef.current?.focus()
+            }
+          }}
+        >
+          <SearchForm autoFocus onSearch={() => setIsSearchOpen(false)} />
+        </div>
+      )}
     </header>
   )
 }
