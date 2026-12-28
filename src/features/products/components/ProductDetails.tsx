@@ -3,12 +3,14 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import QuantitySelector from '../../../components/ui/QuantitySelector'
 import { formatPrice } from '../../../utils/formatPrice'
+import { useLocalizedText } from '../../../utils/localizedText'
 import { useCartStore } from '../../cart/store/cartStore'
 import WishlistButton from '../../wishlist/components/WishlistButton'
 import type { Product } from '../types/product'
 import { findAvailableSize, getStock } from '../utils/variants'
 import ProductImageGallery from './ProductImageGallery'
 import ProductOptions from './ProductOptions'
+import Rating from './Rating'
 
 interface ProductDetailsProps {
   product: Product
@@ -22,8 +24,11 @@ interface CartMessage {
 
 function ProductDetails({ product }: ProductDetailsProps) {
   const { t } = useTranslation()
+  const localize = useLocalizedText()
+  const name = localize(product.name)
   const addItem = useCartStore((state) => state.addItem)
 
+  // Stays empty for products without colors, like their variants
   const firstColorId = product.colors[0]?.id ?? ''
   const [selectedColorId, setSelectedColorId] = useState(firstColorId)
   const [selectedSize, setSelectedSize] = useState(
@@ -48,7 +53,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
   }
 
   const handleAddToCart = () => {
-    if (!selectedColor || !isAvailable) {
+    if (!isAvailable) {
       return
     }
 
@@ -58,7 +63,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
         .items.find(
           (item) =>
             item.productId === product.id &&
-            item.colorId === selectedColor.id &&
+            item.colorId === selectedColorId &&
             item.size === selectedSize,
         )?.quantity ?? 0
 
@@ -70,9 +75,9 @@ function ProductDetails({ product }: ProductDetailsProps) {
       name: product.name,
       image: product.images[0] ?? '',
       price: product.price,
-      colorId: selectedColor.id,
-      colorName: selectedColor.name,
-      colorHex: selectedColor.hex,
+      colorId: selectedColorId,
+      colorName: selectedColor?.name ?? '',
+      colorHex: selectedColor?.hex ?? '',
       size: selectedSize,
       quantity,
       stock,
@@ -85,10 +90,14 @@ function ProductDetails({ product }: ProductDetailsProps) {
 
   return (
     <div className="grid gap-10 md:grid-cols-2">
-      <ProductImageGallery images={product.images} productName={product.name} />
+      <ProductImageGallery images={product.images} productName={name} />
 
       <div className="space-y-6">
-        <h1 className="text-3xl font-bold text-brand-black">{product.name}</h1>
+        <h1 className="text-3xl font-bold text-brand-black">{name}</h1>
+
+        {product.rating !== undefined && (
+          <Rating rating={product.rating} reviewCount={product.reviewCount} />
+        )}
 
         <div className="flex items-center gap-3">
           <span className="text-xl font-semibold">
@@ -102,7 +111,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
           )}
         </div>
 
-        <p className="leading-7 text-gray-600">{product.description}</p>
+        <p className="leading-7 text-gray-600">{localize(product.description)}</p>
 
         <ProductOptions
           product={product}
@@ -140,7 +149,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
 
           <WishlistButton
             productId={product.id}
-            productName={product.name}
+            productName={name}
             iconSize={20}
             className="flex w-14 items-center justify-center border border-gray-300 hover:border-brand-black"
           />

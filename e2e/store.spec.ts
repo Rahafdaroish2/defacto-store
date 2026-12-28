@@ -69,17 +69,17 @@ test('a new customer registers during checkout, and only they can see the order'
 })
 
 test('filters stay in the URL after opening a product and going back', async ({ page }) => {
-  await page.goto('/products?category=jackets&sort=price-low')
+  await page.goto('/products?department=women&category=jackets&sort=price-low')
   const cards = page.getByRole('article')
-  await expect(page.getByRole('heading', { name: 'Jackets' })).toBeVisible()
-  await expect(cards).toHaveCount(2)
+  await expect(page.getByRole('heading', { name: 'Women – Jackets' })).toBeVisible()
+  await expect(cards).toHaveCount(5)
 
   await cards.first().getByRole('link').last().click()
   await expect(page.getByRole('button', { name: 'Add to Cart' })).toBeVisible()
   await page.goBack()
 
-  await expect(page).toHaveURL('/products?category=jackets&sort=price-low')
-  await expect(cards).toHaveCount(2)
+  await expect(page).toHaveURL('/products?department=women&category=jackets&sort=price-low')
+  await expect(cards).toHaveCount(5)
 })
 
 test('a page that fails to download can be retried', async ({ page }) => {
@@ -113,7 +113,14 @@ test.describe('on a phone', () => {
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
 
-    for (const path of ['/', '/products', '/products/classic-cotton-t-shirt', '/cart', '/login']) {
+    for (const path of [
+      '/',
+      '/products',
+      '/products?department=accessories',
+      '/products/classic-cotton-t-shirt',
+      '/cart',
+      '/login',
+    ]) {
       await page.goto(path)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       const width = await page.evaluate<number>('document.documentElement.scrollWidth')

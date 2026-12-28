@@ -1,12 +1,19 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocalizedText } from '../../../utils/localizedText'
+import { isVolume, useSizeLabel } from '../../../utils/sizeLabel'
+import { RATING_FILTERS } from '../types/productFilters'
 import type { ProductFilterOptions, ProductFilters } from '../types/productFilters'
+import PriceSlider from './PriceSlider'
 
 interface ProductFiltersPanelProps {
   options: ProductFilterOptions
   filters: ProductFilters
   onCategoryChange: (category: string) => void
+  onMinPriceChange: (price: number) => void
   onMaxPriceChange: (price: number) => void
+  onMinRatingChange: (rating: number) => void
+  onOnSaleChange: (onSale: boolean) => void
+  onInStockChange: (inStock: boolean) => void
   onColorToggle: (colorId: string) => void
   onSizeToggle: (size: string) => void
   onClear: () => void
@@ -16,24 +23,18 @@ function ProductFiltersPanel({
   options,
   filters,
   onCategoryChange,
+  onMinPriceChange,
   onMaxPriceChange,
+  onMinRatingChange,
+  onOnSaleChange,
+  onInStockChange,
   onColorToggle,
   onSizeToggle,
   onClear,
 }: ProductFiltersPanelProps) {
   const { t } = useTranslation()
-
-  // While dragging, the price is only a draft. It goes to the URL on release,
-  // so one drag is one URL update instead of dozens.
-  const [draftPrice, setDraftPrice] = useState<number | null>(null)
-  const shownPrice = draftPrice ?? filters.maxPrice
-
-  const commitPrice = () => {
-    if (draftPrice !== null) {
-      onMaxPriceChange(draftPrice)
-      setDraftPrice(null)
-    }
-  }
+  const localize = useLocalizedText()
+  const getSizeLabel = useSizeLabel()
 
   return (
     <div className="mb-8 grid gap-6 border-b border-gray-200 pb-6 sm:grid-cols-2">
@@ -59,58 +60,77 @@ function ProductFiltersPanel({
         </select>
       </div>
 
-      {/* Maximum Price Filter */}
+      {/* Rating Filter */}
       <div className="space-y-3">
-        <label htmlFor="price-filter" className="block text-sm font-semibold text-brand-black">
-          {t('productsPage.maxPrice')} <bdi>${shownPrice}</bdi>
+        <label htmlFor="rating-filter" className="block text-sm font-semibold text-brand-black">
+          {t('productsPage.rating')}
         </label>
 
-        <input
-          id="price-filter"
-          type="range"
-          min={0}
-          max={options.maxPrice}
-          step={1}
-          value={shownPrice}
-          onChange={(event) => setDraftPrice(Number(event.target.value))}
-          onPointerUp={commitPrice}
-          onKeyUp={commitPrice}
-          onBlur={commitPrice}
-          className="w-full accent-brand-cyan"
-        />
+        <select
+          id="rating-filter"
+          value={filters.minRating}
+          onChange={(event) => onMinRatingChange(Number(event.target.value))}
+          className="w-full border border-gray-300 bg-white px-3 py-2 text-sm"
+        >
+          <option value={0}>{t('productsPage.anyRating')}</option>
+
+          {RATING_FILTERS.map((rating) => (
+            <option key={rating} value={rating}>
+              {t('productsPage.minRating', { rating })}
+            </option>
+          ))}
+        </select>
       </div>
 
+      {/* Price Filters */}
+      <PriceSlider
+        id="min-price-filter"
+        label={t('productsPage.minPrice')}
+        value={filters.minPrice}
+        max={options.maxPrice}
+        onChange={onMinPriceChange}
+      />
+      <PriceSlider
+        id="price-filter"
+        label={t('productsPage.maxPrice')}
+        value={filters.maxPrice}
+        max={options.maxPrice}
+        onChange={onMaxPriceChange}
+      />
+
       {/* Color Filter */}
-      <fieldset>
-        <legend className="mb-3 text-sm font-semibold text-brand-black">
-          {t('productsPage.colors')}
-        </legend>
+      {options.colors.length > 0 && (
+        <fieldset>
+          <legend className="mb-3 text-sm font-semibold text-brand-black">
+            {t('productsPage.colors')}
+          </legend>
 
-        <div className="flex flex-wrap gap-3">
-          {options.colors.map((color) => (
-            <label key={color.id} className="flex cursor-pointer items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={filters.colors.includes(color.id)}
-                onChange={() => onColorToggle(color.id)}
-                className="accent-brand-cyan"
-              />
+          <div className="flex flex-wrap gap-3">
+            {options.colors.map((color) => (
+              <label key={color.id} className="flex cursor-pointer items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={filters.colors.includes(color.id)}
+                  onChange={() => onColorToggle(color.id)}
+                  className="accent-brand-cyan"
+                />
 
-              <span
-                className="h-4 w-4 rounded-full border border-gray-300"
-                style={{ backgroundColor: color.hex }}
-              />
+                <span
+                  className="h-4 w-4 rounded-full border border-gray-300"
+                  style={{ backgroundColor: color.hex }}
+                />
 
-              {color.name}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+                {localize(color.name)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       {/* Size Filter */}
       <fieldset>
         <legend className="mb-3 text-sm font-semibold text-brand-black">
-          {t('productsPage.sizes')}
+          {t(options.sizes.every(isVolume) ? 'productsPage.volumes' : 'productsPage.sizes')}
         </legend>
 
         <div className="flex flex-wrap gap-2">
@@ -130,11 +150,34 @@ function ProductFiltersPanel({
                 className="sr-only"
               />
 
-              {size}
+              {getSizeLabel(size)}
             </label>
           ))}
         </div>
       </fieldset>
+
+      {/* Availability Filters */}
+      <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm sm:col-span-2">
+        <label className="flex cursor-pointer items-center gap-2">
+          <input
+            type="checkbox"
+            checked={filters.onSale}
+            onChange={(event) => onOnSaleChange(event.target.checked)}
+            className="accent-brand-cyan"
+          />
+          {t('productsPage.onSale')}
+        </label>
+
+        <label className="flex cursor-pointer items-center gap-2">
+          <input
+            type="checkbox"
+            checked={filters.inStock}
+            onChange={(event) => onInStockChange(event.target.checked)}
+            className="accent-brand-cyan"
+          />
+          {t('productsPage.inStock')}
+        </label>
+      </div>
 
       {/* Clear Filters */}
       <button

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Search, UserRound, Heart, ShoppingBag } from 'lucide-react'
 import SearchForm from '../../features/products/components/SearchForm'
@@ -7,8 +7,24 @@ import { useAuthStore } from '../../features/auth/store/authStore'
 import { useCartStore } from '../../features/cart/store/cartStore'
 import { useWishlistStore } from '../../features/wishlist/store/wishlistStore'
 
+const navItems = [
+  { to: '/', label: 'home' },
+  { to: '/products?department=women', label: 'departments.women' },
+  { to: '/products?department=men', label: 'departments.men' },
+  { to: '/products?department=kids', label: 'departments.kids' },
+  { to: '/products?department=accessories', label: 'departments.accessories' },
+  { to: '/products?department=perfumes', label: 'departments.perfumes' },
+  { to: '/products', label: 'shop' },
+]
+
 function Header() {
   const { t, i18n } = useTranslation()
+
+  // NavLink ignores the query string, so it would mark every department as the current one
+  const { pathname } = useLocation()
+  const [searchParams] = useSearchParams()
+  const department = searchParams.get('department')
+  const currentPath = department ? `${pathname}?department=${department}` : pathname
 
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const searchButtonRef = useRef<HTMLButtonElement>(null)
@@ -40,9 +56,17 @@ function Header() {
           DeFacto
         </Link>
 
-        <nav className="order-3 flex w-full items-center justify-center gap-6 border-t border-gray-200 pt-3 md:order-none md:w-auto md:border-0 md:pt-0">
-          <Link to="/">{t('home')}</Link>
-          <Link to="/products">{t('shop')}</Link>
+        <nav className="order-3 flex w-full items-center flex-wrap justify-center gap-x-5 gap-y-2 border-t border-gray-200 pt-3 lg:order-none lg:w-auto lg:border-0 lg:pt-0">
+          {navItems.map(({ to, label }) => (
+            <Link
+              key={to}
+              to={to}
+              aria-current={to === currentPath ? 'page' : undefined}
+              className="hover:underline aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+            >
+              {t(label)}
+            </Link>
+          ))}
         </nav>
 
         {/* 40px targets are easy to tap; the negative margin keeps the icons aligned with the page */}

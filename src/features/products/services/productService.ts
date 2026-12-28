@@ -1,15 +1,29 @@
 import { mockRequest } from '../../../services/mockRequest'
 import { products } from '../data/products'
 import { searchKeywords } from '../data/searchKeywords'
-import type { Product, ProductCategory } from '../types/product'
+import type { Department, Product, ProductCategory } from '../types/product'
+import { DEPARTMENT_FILTERS } from '../types/productFilters'
 import type {
+  DepartmentFilter,
+  FilterOptionsByDepartment,
   ProductFilterOptions,
   ProductFilters,
   ProductListResult,
   ProductSort,
 } from '../types/productFilters'
 
-const PAGE_SIZE = 6
+// Fills whole rows in a grid of 2, 3 or 4 columns
+const PAGE_SIZE = 12
+
+const departmentsByFilter: Record<DepartmentFilter, Department[]> = {
+  women: ['women'],
+  men: ['men'],
+  kids: ['girls', 'boys'],
+  girls: ['girls'],
+  boys: ['boys'],
+  accessories: ['accessories'],
+  perfumes: ['perfumes'],
+}
 
 // Makes "T-Shirt" match "tshirt" and "أحمر" match "احمر"
 const normalizeText = (text: string) =>
@@ -29,12 +43,39 @@ const toWords = (text: string) =>
 const getSearchWords = (product: Product) =>
   toWords(
     [
-      product.name,
+      product.name.en,
+      product.name.ar,
+      ...product.departments.flatMap((id) => [id, ...(searchKeywords[id] ?? [])]),
       product.category,
       ...(searchKeywords[product.category] ?? []),
-      ...product.colors.flatMap((color) => [color.name, ...(searchKeywords[color.id] ?? [])]),
+      ...product.colors.flatMap((color) => [
+        color.name.en,
+        color.name.ar,
+        ...(searchKeywords[color.id] ?? []),
+      ]),
     ].join(' '),
   )
+
+const isInDepartment = (product: Product, department: ProductFilters['department']) =>
+  department === '' ||
+  product.departments.some((id) => departmentsByFilter[department].includes(id))
+
+// S, M, L keep their order and come first; numbers follow from small to large
+const getSizeOrder = (size: string) => parseInt(size) || 0
+
+const getOptions = (items: Product[]): ProductFilterOptions => ({
+  categories: [...new Set(items.map((product) => product.category))],
+  colors: [
+    ...new Map(
+      items.flatMap((product) => product.colors.map((color) => [color.id, color] as const)),
+    ).values(),
+  ],
+  sizes: [...new Set(items.flatMap((product) => product.sizes))].sort(
+    (a, b) => getSizeOrder(a) - getSizeOrder(b),
+  ),
+  // Rounded up so the slider's last step still includes the most expensive product
+  maxPrice: Math.ceil(Math.max(...items.map((product) => product.price))),
+})
 
 const getDiscount = ({ price, compareAtPrice }: Product) =>
   compareAtPrice !== undefined && compareAtPrice > price
@@ -56,29 +97,28 @@ export const productService = {
     return mockRequest(() => products)
   },
 
-  getFilterOptions(): Promise<ProductFilterOptions> {
-    return mockRequest(() => {
-      return {
-        categories: [...new Set(products.map((product) => product.category))],
-        colors: [
-          ...new Map(
-            products.flatMap((product) =>
-              product.colors.map((color) => [color.id, color] as const),
-            ),
-          ).values(),
-        ],
-        sizes: [...new Set(products.flatMap((product) => product.sizes))],
-        // Rounded up so the slider's last step still includes the most expensive product
-        maxPrice: Math.ceil(Math.max(...products.map((product) => product.price))),
-      }
-    })
+  getFilterOptions(): Promise<FilterOptionsByDepartment> {
+    return mockRequest(
+      () =>
+        Object.fromEntries(
+          (['', ...DEPARTMENT_FILTERS] as const).map((department) => [
+            department,
+            getOptions(products.filter((product) => isInDepartment(product, department))),
+          ]),
+        ) as FilterOptionsByDepartment,
+    )
   },
 
   getList({
+    department,
     category,
     colors,
     sizes,
+    minPrice,
     maxPrice,
+    minRating,
+    onSale,
+    inStock,
     sort,
     page,
   }: ProductFilters): Promise<ProductListResult> {
@@ -86,10 +126,20 @@ export const productService = {
       const matches = products
         .filter(
           (product) =>
+            isInDepartment(product, department) &&
             (category === '' || product.category === category) &&
+            product.price >= minPrice &&
             product.price <= maxPrice &&
-            (colors.length === 0 || product.colors.some((color) => colors.includes(color.id))) &&
-            (sizes.length === 0 || product.sizes.some((size) => sizes.includes(size))),
+            (product.rating ?? 0) >= minRating &&
+            (!onSale || getDiscount(product) > 0) &&
+            // One variant must match everything: a red dress in S that is sold out
+            // doesn't become available because it is in stock in M
+            product.variants.some(
+              (variant) =>
+                (colors.length === 0 || colors.includes(variant.colorId)) &&
+                (sizes.length === 0 || sizes.includes(variant.size)) &&
+                (!inStock || variant.stock > 0),
+            ),
         )
         .sort(comparators[sort])
 
@@ -139,11 +189,16 @@ export const productService = {
 
   getCategories(): Promise<ProductCategory[]> {
     return mockRequest(() => {
-      const categoryIds = [...new Set(products.map((product) => product.category))]
+      // Accessories and perfumes have their own place in the menu
+      const clothing = products.filter(
+        ({ departments }) =>
+          !departments.includes('accessories') && !departments.includes('perfumes'),
+      )
+      const categoryIds = [...new Set(clothing.map((product) => product.category))]
 
       return categoryIds.map((id) => ({
         id,
-        image: products.find((product) => product.category === id)?.images[0] ?? '',
+        image: clothing.find((product) => product.category === id)?.images[0] ?? '',
       }))
     })
   },

@@ -3,55 +3,78 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import ErrorMessage from '../components/ui/ErrorMessage'
 import Pagination from '../components/ui/Pagination'
+import DepartmentFilter from '../features/products/components/DepartmentFilter'
 import ProductCard from '../features/products/components/ProductCard'
 import ProductFiltersPanel from '../features/products/components/ProductFiltersPanel'
 import ProductGridSkeleton from '../features/products/components/ProductGridSkeleton'
 import { useProductFilters } from '../features/products/hooks/useProductFilters'
 import { productQueries } from '../features/products/services/productQueries'
 import { PRODUCT_SORTS } from '../features/products/types/productFilters'
-import type { ProductFilterOptions, ProductSort } from '../features/products/types/productFilters'
+import type {
+  FilterOptionsByDepartment,
+  ProductSort,
+} from '../features/products/types/productFilters'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 // The filters in the URL can only be validated once the options are known
 function ProductsPage() {
-  const { data: options, isLoadingError, refetch } = useQuery(productQueries.filterOptions())
+  const {
+    data: optionsByDepartment,
+    isLoadingError,
+    refetch,
+  } = useQuery(productQueries.filterOptions())
 
   if (isLoadingError) {
     return <ErrorMessage onRetry={() => void refetch()} />
   }
 
-  if (!options) {
+  if (!optionsByDepartment) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <ProductGridSkeleton count={6} />
+        <ProductGridSkeleton count={12} />
       </section>
     )
   }
 
-  return <ProductListing options={options} />
+  return <ProductListing optionsByDepartment={optionsByDepartment} />
 }
 
-function ProductListing({ options }: { options: ProductFilterOptions }) {
+interface ProductListingProps {
+  optionsByDepartment: FilterOptionsByDepartment
+}
+
+function ProductListing({ optionsByDepartment }: ProductListingProps) {
   const { t } = useTranslation()
 
   // Local UI state: not worth sharing in a link
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   const {
+    options,
     filters,
     activeFilterCount,
+    setDepartment,
     setCategory,
+    setMinPrice,
     setMaxPrice,
+    setMinRating,
+    setOnSale,
+    setInStock,
     setSort,
     toggleColor,
     toggleSize,
     clearFilters,
     getPageHref,
-  } = useProductFilters(options)
+  } = useProductFilters(optionsByDepartment)
 
-  const title = filters.category
-    ? t(`categories.${filters.category}`, { defaultValue: filters.category })
-    : t('productsPage.title')
+  // "Women – Dresses", or only the part that is chosen
+  const title =
+    [
+      filters.department && t(`departments.${filters.department}`),
+      filters.category && t(`categories.${filters.category}`, { defaultValue: filters.category }),
+    ]
+      .filter(Boolean)
+      .join(' – ') || t('productsPage.title')
   usePageTitle(title)
 
   const {
@@ -69,6 +92,8 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
 
         <p className="mt-2 text-sm text-gray-500">{t('productsPage.subtitle')}</p>
       </div>
+
+      <DepartmentFilter value={filters.department} onChange={setDepartment} />
 
       {/* Products Toolbar */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-y border-gray-200 py-4">
@@ -109,7 +134,11 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
           options={options}
           filters={filters}
           onCategoryChange={setCategory}
+          onMinPriceChange={setMinPrice}
           onMaxPriceChange={setMaxPrice}
+          onMinRatingChange={setMinRating}
+          onOnSaleChange={setOnSale}
+          onInStockChange={setInStock}
           onColorToggle={toggleColor}
           onSizeToggle={toggleSize}
           onClear={clearFilters}
@@ -119,7 +148,7 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
       {/* Products Grid */}
       {isLoadingError && <ErrorMessage onRetry={() => void refetch()} />}
 
-      {!list && !isLoadingError && <ProductGridSkeleton count={6} />}
+      {!list && !isLoadingError && <ProductGridSkeleton count={12} />}
 
       {list && list.products.length > 0 && (
         <div

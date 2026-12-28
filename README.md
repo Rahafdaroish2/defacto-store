@@ -16,9 +16,9 @@ A responsive fashion store in English and Arabic, built with React and TypeScrip
 
 ## Features
 
-- **Products:** categories, filters, sorting and pages, all kept in the URL so a link can be shared
+- **Products:** departments (women, men, kids, accessories, perfumes), categories, filters that adapt to the department, sorting and pages, all kept in the URL so a link can be shared
 - **Search:** English and Arabic words, including different spellings and the article "ال"
-- **Product page:** colors, sizes and stock for each combination
+- **Product page:** ratings, and the stock for each color, size or volume
 - **Cart and wishlist:** saved in the browser, and limited to the available stock
 - **Accounts:** register, log in, and protected pages (simulated)
 - **Checkout:** guest or signed in, with validation, shipping cost and cash on delivery
@@ -118,7 +118,6 @@ On a host that serves the site from the root, run `npm run build` and send unkno
 
 ## Known limitations
 
-- Product names, descriptions and colors are in English only
 - Accounts, orders and carts stay in one browser
 - The information pages in the footer don't exist yet
 - Tested in Chrome only, and not on a real phone
