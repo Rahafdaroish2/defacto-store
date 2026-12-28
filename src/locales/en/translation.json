@@ -36,6 +36,17 @@
     "dresses": "Dresses",
     "shirts": "Shirts"
   },
+  "searchPage": {
+    "title": "Search",
+    "label": "Search products",
+    "placeholder": "Search by name, category or color",
+    "prompt": "Type what you are looking for to see matching products.",
+    "resultsFor": "Results for “{{query}}”",
+    "count_one": "{{count}} product found",
+    "count_other": "{{count}} products found",
+    "empty": "No matching products. Check the spelling or try a more general word.",
+    "browseProducts": "Browse All Products"
+  },
   "footer": {
     "description": "Discover fashion for every moment.",
     "customerService": "Customer Service",

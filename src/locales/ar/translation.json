@@ -40,6 +40,21 @@
     "dresses": "فساتين",
     "shirts": "قمصان"
   },
+  "searchPage": {
+    "title": "البحث",
+    "label": "البحث عن المنتجات",
+    "placeholder": "ابحث بالاسم أو الفئة أو اللون",
+    "prompt": "اكتب ما تبحث عنه لعرض المنتجات المطابقة.",
+    "resultsFor": "نتائج البحث عن «{{query}}»",
+    "count_zero": "لا توجد منتجات",
+    "count_one": "منتج واحد",
+    "count_two": "منتجان",
+    "count_few": "{{count}} منتجات",
+    "count_many": "{{count}} منتجًا",
+    "count_other": "{{count}} منتج",
+    "empty": "لا توجد منتجات مطابقة. تأكد من الإملاء أو جرّب كلمة أعم.",
+    "browseProducts": "تصفح كل المنتجات"
+  },
   "footer": {
     "description": "اكتشف الأزياء المناسبة لكل لحظة.",
     "customerService": "خدمة العملاء",

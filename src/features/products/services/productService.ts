@@ -1,6 +1,28 @@
 
 import { products } from '../data/products'
+import { searchKeywords } from '../data/searchKeywords'
 import type { Product, ProductCategory } from '../types/product'
+
+// Makes "T-Shirt" match "tshirt" and "أحمر" match "احمر"
+const normalizeText = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0640-]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+
+const toWords = (text: string) => normalizeText(text).split(/\s+/).filter(Boolean)
+
+const getSearchWords = (product: Product) =>
+  toWords(
+    [
+      product.name,
+      product.category,
+      ...(searchKeywords[product.category] ?? []),
+      ...product.colors.flatMap((color) => [color.name, ...(searchKeywords[color.id] ?? [])]),
+    ].join(' '),
+  )
 
 export const productService = {
   getAll(): Product[] {
@@ -15,6 +37,23 @@ export const productService = {
     return ids
       .map((id) => products.find((product) => product.id === id))
       .filter((product) => product !== undefined)
+  },
+
+  search(query: string): Product[] {
+    const queryWords = toWords(query)
+
+    if (queryWords.length === 0) {
+      return []
+    }
+
+    return products.filter((product) => {
+      const productWords = getSearchWords(product)
+
+      // Match word beginnings, otherwise "tshirt" would also find "sweatshirt"
+      return queryWords.every((queryWord) =>
+        productWords.some((productWord) => productWord.startsWith(queryWord)),
+      )
+    })
   },
 
   getCategories(): ProductCategory[] {
