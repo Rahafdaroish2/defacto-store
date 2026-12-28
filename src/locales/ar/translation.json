@@ -37,7 +37,9 @@
     "men": "رجال",
     "kids": "أطفال",
     "girls": "بنات",
-    "boys": "أولاد"
+    "boys": "أولاد",
+    "accessories": "إكسسوارات",
+    "perfumes": "عطور"
   },
   "categories": {
     "t-shirts": "تيشيرتات",
@@ -47,7 +49,14 @@
     "dresses": "فساتين",
     "shirts": "قمصان",
     "trousers": "بناطيل",
-    "knitwear": "ملابس صوفية"
+    "knitwear": "ملابس صوفية",
+    "bags": "شنط",
+    "belts": "أحزمة",
+    "sunglasses": "نظارات شمسية",
+    "hats": "قبعات",
+    "women-perfumes": "عطور نسائية",
+    "men-perfumes": "عطور رجالية",
+    "unisex-perfumes": "عطور للجنسين"
   },
   "searchPage": {
     "title": "البحث",
@@ -91,9 +100,16 @@
       "biggest-discount": "أكبر خصم"
     },
     "emptyTitle": "لا توجد منتجات تطابق الفلاتر",
-    "emptyText": "جرّب سعرًا أعلى، أو أزل لونًا أو مقاسًا.",
+    "emptyText": "وسّع نطاق السعر، أو أزل أحد الفلاتر.",
     "departments": "الأقسام",
-    "allDepartments": "الكل"
+    "allDepartments": "الكل",
+    "minPrice": "أقل سعر:",
+    "volumes": "الأحجام",
+    "rating": "التقييم",
+    "anyRating": "كل التقييمات",
+    "minRating": "{{rating}} نجوم وأكثر",
+    "onSale": "عليه خصم",
+    "inStock": "متوفر"
   },
   "pagination": {
     "label": "الصفحات",
@@ -199,7 +215,8 @@
     "increase": "زيادة كمية {{name}}",
     "remove": "إزالة",
     "removeProduct": "إزالة {{name}} من السلة",
-    "shippingNote": "تُحسب تكلفة التوصيل عند إتمام الطلب."
+    "shippingNote": "تُحسب تكلفة التوصيل عند إتمام الطلب.",
+    "volume": "الحجم: {{size}}"
   },
   "productPage": {
     "selectColor": "اختر اللون",
@@ -211,7 +228,7 @@
     "available_few": "{{count}} قطع متوفرة",
     "available_many": "{{count}} قطعة متوفرة",
     "available_other": "{{count}} قطعة متوفرة",
-    "outOfStock": "هذا اللون غير متوفر بهذا المقاس.",
+    "outOfStock": "غير متوفر حاليًا.",
     "quantity": "الكمية",
     "decrease": "تقليل الكمية",
     "increase": "زيادة الكمية",
@@ -223,7 +240,9 @@
     "viewImage": "عرض الصورة {{number}}",
     "notFoundTitle": "المنتج غير موجود",
     "notFoundText": "عذرًا، لم نجد هذا المنتج.",
-    "backToProducts": "العودة إلى المنتجات"
+    "backToProducts": "العودة إلى المنتجات",
+    "selectVolume": "اختر الحجم",
+    "soldOut": "نفدت الكمية"
   },
   "notFoundPage": {
     "title": "الصفحة غير موجودة",
@@ -242,5 +261,17 @@
     "privacyPolicy": "سياسة الخصوصية",
     "copyright": "© 2026 متجر DeFacto. جميع الحقوق محفوظة.",
     "disclaimer": "مشروع تعليمي ببيانات تجريبية، وغير تابع لشركة DeFacto."
+  },
+  "sizes": {
+    "oneSize": "مقاس واحد",
+    "volume": "{{value}} مل"
+  },
+  "rating": {
+    "label_zero": "التقييم {{rating}} من 5، عدد المراجعات: {{count}}",
+    "label_one": "التقييم {{rating}} من 5، عدد المراجعات: {{count}}",
+    "label_two": "التقييم {{rating}} من 5، عدد المراجعات: {{count}}",
+    "label_few": "التقييم {{rating}} من 5، عدد المراجعات: {{count}}",
+    "label_many": "التقييم {{rating}} من 5، عدد المراجعات: {{count}}",
+    "label_other": "التقييم {{rating}} من 5، عدد المراجعات: {{count}}"
   }
 }

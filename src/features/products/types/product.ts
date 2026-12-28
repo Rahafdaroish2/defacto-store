@@ -1,6 +1,6 @@
 import type { LocalizedText } from '../../../utils/localizedText'
 
-export type Department = 'women' | 'men' | 'girls' | 'boys'
+export type Department = 'women' | 'men' | 'girls' | 'boys' | 'accessories' | 'perfumes'
 
 export interface ProductColor {
   id: string
@@ -36,6 +36,7 @@ export interface Product {
 
   images: string[]
 
+  // Empty for perfumes
   colors: ProductColor[]
   sizes: string[]
   variants: ProductVariant[]

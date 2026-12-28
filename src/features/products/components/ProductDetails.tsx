@@ -10,6 +10,7 @@ import type { Product } from '../types/product'
 import { findAvailableSize, getStock } from '../utils/variants'
 import ProductImageGallery from './ProductImageGallery'
 import ProductOptions from './ProductOptions'
+import Rating from './Rating'
 
 interface ProductDetailsProps {
   product: Product
@@ -27,6 +28,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
   const name = localize(product.name)
   const addItem = useCartStore((state) => state.addItem)
 
+  // Stays empty for products without colors, like their variants
   const firstColorId = product.colors[0]?.id ?? ''
   const [selectedColorId, setSelectedColorId] = useState(firstColorId)
   const [selectedSize, setSelectedSize] = useState(
@@ -51,7 +53,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
   }
 
   const handleAddToCart = () => {
-    if (!selectedColor || !isAvailable) {
+    if (!isAvailable) {
       return
     }
 
@@ -61,7 +63,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
         .items.find(
           (item) =>
             item.productId === product.id &&
-            item.colorId === selectedColor.id &&
+            item.colorId === selectedColorId &&
             item.size === selectedSize,
         )?.quantity ?? 0
 
@@ -73,9 +75,9 @@ function ProductDetails({ product }: ProductDetailsProps) {
       name: product.name,
       image: product.images[0] ?? '',
       price: product.price,
-      colorId: selectedColor.id,
-      colorName: selectedColor.name,
-      colorHex: selectedColor.hex,
+      colorId: selectedColorId,
+      colorName: selectedColor?.name ?? '',
+      colorHex: selectedColor?.hex ?? '',
       size: selectedSize,
       quantity,
       stock,
@@ -92,6 +94,10 @@ function ProductDetails({ product }: ProductDetailsProps) {
 
       <div className="space-y-6">
         <h1 className="text-3xl font-bold text-brand-black">{name}</h1>
+
+        {product.rating !== undefined && (
+          <Rating rating={product.rating} reviewCount={product.reviewCount} />
+        )}
 
         <div className="flex items-center gap-3">
           <span className="text-xl font-semibold">

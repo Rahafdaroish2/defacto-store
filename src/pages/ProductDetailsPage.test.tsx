@@ -30,6 +30,17 @@ it('does not say "Added" when the cart already has all the stock', async () => {
   expect(screen.getByRole('status')).toHaveTextContent('Your cart already has everything in stock')
 })
 
+it('adds a product without colors, and the cart shows its volume', async () => {
+  const user = renderApp('/products/rose-veil-50ml')
+  await user.click(await screen.findByRole('button', { name: 'Add to Cart' }))
+  expect(screen.queryByText('Select Color')).not.toBeInTheDocument()
+
+  await user.click(screen.getByRole('link', { name: 'View Cart' }))
+
+  expect(await screen.findByText(/^Volume: .*50 ml/)).toBeInTheDocument()
+  expect(screen.queryByText(/^Color:/)).not.toBeInTheDocument()
+})
+
 it('explains that a product does not exist', async () => {
   renderApp('/products/unknown')
 

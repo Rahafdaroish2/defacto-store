@@ -113,7 +113,14 @@ test.describe('on a phone', () => {
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
 
-    for (const path of ['/', '/products', '/products/classic-cotton-t-shirt', '/cart', '/login']) {
+    for (const path of [
+      '/',
+      '/products',
+      '/products?department=accessories',
+      '/products/classic-cotton-t-shirt',
+      '/cart',
+      '/login',
+    ]) {
       await page.goto(path)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       const width = await page.evaluate<number>('document.documentElement.scrollWidth')
