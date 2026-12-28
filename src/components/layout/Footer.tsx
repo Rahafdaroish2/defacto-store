@@ -19,6 +19,8 @@ function Footer() {
           </p>
         </div>
 
+        {/* Plain text until these pages exist */}
+
         {/* Customer Service */}
         <div>
           <h3 className="mb-4 font-semibold text-brand-black">
@@ -26,15 +28,9 @@ function Footer() {
           </h3>
 
           <ul className="space-y-3 text-sm text-gray-600">
-            <li>
-              <a href="#contact">{t('footer.contactUs')}</a>
-            </li>
-            <li>
-              <a href="#faq">{t('footer.faq')}</a>
-            </li>
-            <li>
-              <a href="#shipping">{t('footer.shippingReturns')}</a>
-            </li>
+            <li>{t('footer.contactUs')}</li>
+            <li>{t('footer.faq')}</li>
+            <li>{t('footer.shippingReturns')}</li>
           </ul>
         </div>
 
@@ -45,15 +41,9 @@ function Footer() {
           </h3>
 
           <ul className="space-y-3 text-sm text-gray-600">
-            <li>
-              <a href="#story">{t('footer.ourStory')}</a>
-            </li>
-            <li>
-              <a href="#careers">{t('footer.careers')}</a>
-            </li>
-            <li>
-              <a href="#privacy">{t('footer.privacyPolicy')}</a>
-            </li>
+            <li>{t('footer.ourStory')}</li>
+            <li>{t('footer.careers')}</li>
+            <li>{t('footer.privacyPolicy')}</li>
           </ul>
         </div>
       </div>

@@ -161,6 +161,44 @@
     "notFoundText": "Check the order number in the link.",
     "loginHint": "Did you order with an account?"
   },
+  "cartPage": {
+    "empty": "Your cart is currently empty.",
+    "continueShopping": "Continue Shopping",
+    "count_one": "{{count}} item in your cart",
+    "count_other": "{{count}} items in your cart",
+    "color": "Color: {{color}}",
+    "size": "Size: {{size}}",
+    "decrease": "Decrease quantity of {{name}}",
+    "increase": "Increase quantity of {{name}}",
+    "remove": "Remove",
+    "removeProduct": "Remove {{name}} from cart",
+    "shippingNote": "Shipping is calculated at checkout."
+  },
+  "productPage": {
+    "selectColor": "Select Color",
+    "colorOption": "Color: {{color}}",
+    "selectSize": "Select Size",
+    "available_one": "{{count}} item available",
+    "available_other": "{{count}} items available",
+    "outOfStock": "This color and size combination is out of stock.",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "addToCart": "Add to Cart",
+    "added": "Added. Quantity in your cart: {{count}}",
+    "cartFull": "Your cart already has everything in stock. Quantity: {{count}}",
+    "viewCart": "View Cart",
+    "noImage": "No image available",
+    "viewImage": "View image {{number}}",
+    "notFoundTitle": "Product Not Found",
+    "notFoundText": "Sorry, we couldn't find this product.",
+    "backToProducts": "Back to Products"
+  },
+  "notFoundPage": {
+    "title": "Page Not Found",
+    "text": "The link may be wrong, or the page may have moved.",
+    "backHome": "Back to Home"
+  },
   "footer": {
     "description": "Discover fashion for every moment.",
     "customerService": "Customer Service",

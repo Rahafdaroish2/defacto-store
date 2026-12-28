@@ -7,12 +7,14 @@ import ProductCard from '../features/products/components/ProductCard'
 import ProductGridSkeleton from '../features/products/components/ProductGridSkeleton'
 import SearchForm from '../features/products/components/SearchForm'
 import { productQueries } from '../features/products/services/productQueries'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function SearchPage() {
   const { t } = useTranslation()
   const [searchParams] = useSearchParams()
 
   const query = (searchParams.get('q') ?? '').trim()
+  usePageTitle(query ? t('searchPage.resultsFor', { query }) : t('searchPage.title'))
   const {
     data: results,
     isLoading,

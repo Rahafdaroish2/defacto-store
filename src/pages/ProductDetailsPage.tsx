@@ -5,12 +5,16 @@ import { Link, useParams } from 'react-router'
 import ErrorMessage from '../components/ui/ErrorMessage'
 import { productQueries } from '../features/products/services/productQueries'
 import ProductDetails from '../features/products/components/ProductDetails'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function ProductDetailsPage() {
   const { t } = useTranslation()
   const { slug = '' } = useParams()
 
   const { data: product, isPending, isLoadingError, refetch } = useQuery(productQueries.detail(slug))
+
+  const isMissing = !product && !isPending && !isLoadingError
+  usePageTitle(isMissing ? t('productPage.notFoundTitle') : product?.name)
 
   if (isPending) {
     return (
@@ -38,18 +42,18 @@ function ProductDetailsPage() {
     return (
       <section className="mx-auto max-w-7xl px-4 py-20 text-center">
         <h1 className="text-2xl font-bold text-brand-black">
-          Product Not Found
+          {t('productPage.notFoundTitle')}
         </h1>
 
         <p className="mt-3 text-gray-500">
-          Sorry, we couldn't find this product.
+          {t('productPage.notFoundText')}
         </p>
 
         <Link
           to="/products"
           className="mt-6 inline-block bg-brand-black px-6 py-3 text-sm text-white hover:bg-gray-800"
         >
-          Back to Products
+          {t('productPage.backToProducts')}
         </Link>
       </section>
     )

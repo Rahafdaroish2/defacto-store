@@ -1,8 +1,14 @@
 
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useCartStore } from '../features/cart/store/cartStore'
+import { usePageTitle } from '../hooks/usePageTitle'
+import { formatPrice } from '../utils/formatPrice'
 
 function CartPage() {
+  const { t } = useTranslation()
+  usePageTitle(t('cart'))
+
   const items = useCartStore((state) => state.items)
   const updateQuantity = useCartStore((state) => state.updateQuantity)
   const removeItem = useCartStore((state) => state.removeItem)
@@ -20,17 +26,17 @@ function CartPage() {
   if (items.length === 0) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-20 text-center">
-        <h1 className="text-3xl font-bold">Your Shopping Cart</h1>
+        <h1 className="text-3xl font-bold">{t('cart')}</h1>
 
         <p className="mt-4 text-gray-500">
-          Your cart is currently empty.
+          {t('cartPage.empty')}
         </p>
 
         <Link
           to="/products"
           className="mt-6 inline-block bg-brand-black px-6 py-3 text-white"
         >
-          Continue Shopping
+          {t('cartPage.continueShopping')}
         </Link>
       </section>
     )
@@ -38,10 +44,10 @@ function CartPage() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-bold">Shopping Cart</h1>
+      <h1 className="text-3xl font-bold">{t('cart')}</h1>
 
       <p className="mt-2 text-gray-500">
-        {totalItems} items in your cart
+        {t('cartPage.count', { count: totalItems })}
       </p>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-3">
@@ -66,11 +72,11 @@ function CartPage() {
                 </Link>
 
                 <p className="text-sm text-gray-500">
-                  Color: {item.colorName}
+                  {t('cartPage.color', { color: item.colorName })}
                 </p>
 
                 <p className="text-sm text-gray-500">
-                  Size: {item.size}
+                  {t('cartPage.size', { size: item.size })}
                 </p>
 
                 <div className="flex items-center gap-3">
@@ -80,8 +86,8 @@ function CartPage() {
                     onClick={() =>
                       updateQuantity(item.id, item.quantity - 1)
                     }
-                    className="h-8 w-8 border disabled:opacity-30"
-                    aria-label="Decrease quantity"
+                    className="size-10 border disabled:opacity-30"
+                    aria-label={t('cartPage.decrease', { name: item.name })}
                   >
                     -
                   </button>
@@ -94,23 +100,24 @@ function CartPage() {
                     onClick={() =>
                       updateQuantity(item.id, item.quantity + 1)
                     }
-                    className="h-8 w-8 border disabled:opacity-30"
-                    aria-label="Increase quantity"
+                    className="size-10 border disabled:opacity-30"
+                    aria-label={t('cartPage.increase', { name: item.name })}
                   >
                     +
                   </button>
                 </div>
 
                 <p className="font-semibold">
-                  ${(item.price * item.quantity).toFixed(2)}
+                  <bdi>{formatPrice(item.price * item.quantity)}</bdi>
                 </p>
 
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
-                  className="text-sm text-red-600 hover:underline"
+                  aria-label={t('cartPage.removeProduct', { name: item.name })}
+                  className="py-2 text-sm text-red-600 hover:underline"
                 >
-                  Remove
+                  {t('cartPage.remove')}
                 </button>
               </div>
             </article>
@@ -118,27 +125,27 @@ function CartPage() {
         </div>
 
         <aside className="h-fit border border-gray-200 p-6">
-          <h2 className="text-xl font-semibold">Order Summary</h2>
+          <h2 className="text-xl font-semibold">{t('checkout.summary')}</h2>
 
           <div className="mt-6 flex justify-between">
-            <span>Subtotal</span>
-            <span>${subtotal.toFixed(2)}</span>
+            <span>{t('checkout.subtotal')}</span>
+            <bdi>{formatPrice(subtotal)}</bdi>
           </div>
 
           <div className="mt-4 flex justify-between border-t border-gray-200 pt-4 font-bold">
-            <span>Total</span>
-            <span>${subtotal.toFixed(2)}</span>
+            <span>{t('checkout.total')}</span>
+            <bdi>{formatPrice(subtotal)}</bdi>
           </div>
 
           <p className="mt-2 text-sm text-gray-500">
-            Shipping is calculated at checkout.
+            {t('cartPage.shippingNote')}
           </p>
 
           <Link
             to="/checkout"
             className="mt-6 block bg-brand-black py-3 text-center text-white hover:bg-gray-800"
           >
-            Checkout
+            {t('checkout.title')}
           </Link>
         </aside>
       </div>

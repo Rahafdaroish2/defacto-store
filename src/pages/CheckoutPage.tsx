@@ -10,9 +10,11 @@ import type { CheckoutValues } from '../features/checkout/schemas/checkoutSchema
 import { orderQueries } from '../features/checkout/services/orderQueries'
 import { orderService } from '../features/checkout/services/orderService'
 import { getOrderTotals } from '../features/checkout/utils/orderTotals'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function CheckoutPage() {
   const { t } = useTranslation()
+  usePageTitle(t('checkout.title'))
   const location = useLocation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()

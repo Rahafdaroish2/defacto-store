@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface ProductImageGalleryProps {
   images: string[]
@@ -10,12 +11,13 @@ function ProductImageGallery({
   images,
   productName,
 }: ProductImageGalleryProps) {
+  const { t } = useTranslation()
   const [selectedImage, setSelectedImage] = useState(0)
 
   if (images.length === 0) {
     return (
       <div className="flex aspect-3/4 items-center justify-center bg-gray-100 text-gray-500">
-        No image available
+        {t('productPage.noImage')}
       </div>
     )
   }
@@ -39,7 +41,7 @@ function ProductImageGallery({
               key={`${image}-${index}`}
               type="button"
               onClick={() => setSelectedImage(index)}
-              aria-label={`View image ${index + 1}`}
+              aria-label={t('productPage.viewImage', { number: index + 1 })}
               aria-pressed={selectedImage === index}
               className={`w-20 overflow-hidden border-2 ${
                 selectedImage === index
@@ -49,7 +51,7 @@ function ProductImageGallery({
             >
               <img
                 src={image}
-                alt={`${productName} view ${index + 1}`}
+                alt=""
                 className="aspect-3/4 w-full object-cover"
               />
             </button>

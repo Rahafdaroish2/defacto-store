@@ -1,5 +1,6 @@
 
 import { Link } from 'react-router'
+import { formatPrice } from '../../../utils/formatPrice'
 import type { Product } from '../types/product'
 import WishlistButton from '../../wishlist/components/WishlistButton'
 
@@ -30,15 +31,16 @@ function ProductCard({ product }: ProductCardProps) {
         </Link>
 
         {hasDiscount && (
-          <span className="absolute left-3 top-3 bg-brand-gold px-2 py-1 text-xs font-semibold text-white">
-            -{discountPercentage}%
+          <span className="absolute start-3 top-3 bg-brand-gold px-2 py-1 text-xs font-semibold text-brand-black">
+            {/* Without dir, Arabic pages move the minus sign to the other side */}
+            <span dir="ltr">-{discountPercentage}%</span>
           </span>
         )}
 
         <WishlistButton
           productId={product.id}
           productName={product.name}
-          className="absolute right-3 top-3 rounded-full bg-white p-2"
+          className="absolute end-3 top-3 flex size-10 items-center justify-center rounded-full bg-white"
         />
       </div>
 
@@ -52,12 +54,12 @@ function ProductCard({ product }: ProductCardProps) {
 
         <div className="flex items-center gap-2">
           <span className="font-semibold text-brand-black">
-            {product.price.toFixed(2)}
+            <bdi>{formatPrice(product.price)}</bdi>
           </span>
 
           {hasDiscount && originalPrice !== undefined && (
             <span className="text-sm text-gray-400 line-through">
-              {originalPrice.toFixed(2)}
+              <bdi>{formatPrice(originalPrice)}</bdi>
             </span>
           )}
         </div>

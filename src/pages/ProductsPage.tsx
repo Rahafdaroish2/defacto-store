@@ -10,6 +10,7 @@ import { useProductFilters } from '../features/products/hooks/useProductFilters'
 import { productQueries } from '../features/products/services/productQueries'
 import { PRODUCT_SORTS } from '../features/products/types/productFilters'
 import type { ProductFilterOptions, ProductSort } from '../features/products/types/productFilters'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 // The filters in the URL can only be validated once the options are known
 function ProductsPage() {
@@ -48,6 +49,11 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
     getPageHref,
   } = useProductFilters(options)
 
+  const title = filters.category
+    ? t(`categories.${filters.category}`, { defaultValue: filters.category })
+    : t('productsPage.title')
+  usePageTitle(title)
+
   const {
     data: list,
     isPlaceholderData,
@@ -59,11 +65,7 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-brand-black">
-          {filters.category
-            ? t(`categories.${filters.category}`, { defaultValue: filters.category })
-            : t('productsPage.title')}
-        </h1>
+        <h1 className="text-3xl font-bold text-brand-black">{title}</h1>
 
         <p className="mt-2 text-sm text-gray-500">{t('productsPage.subtitle')}</p>
       </div>
