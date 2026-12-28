@@ -4,6 +4,8 @@
 
 A responsive fashion store in English and Arabic, built with React and TypeScript. It covers the whole shopping flow, from browsing to the order page.
 
+**[Open the live demo](https://rahafdaroish2.github.io/defacto-store/)**
+
 > This is a learning project with demo data. It is not affiliated with the DeFacto company, and nothing is sold or delivered.
 
 ![Home page](docs/screenshots/home.jpg)
@@ -108,7 +110,11 @@ Remove it with `localStorage.removeItem('defacto-api-error')`.
 
 ## Deployment
 
-The site is a set of static files, so any static host works. `vercel.json` sends every path to `index.html`, so links such as `/products` also work after a refresh. Another host needs the same rule.
+GitHub Actions publishes the `main` branch to GitHub Pages after every check passes.
+
+The site lives under `/defacto-store/`, so the workflow builds it with that base path. It also copies `index.html` to `404.html`, so links such as `/products` open the right page after a refresh.
+
+On a host that serves the site from the root, run `npm run build` and send unknown paths to `index.html`.
 
 ## Known limitations
 
