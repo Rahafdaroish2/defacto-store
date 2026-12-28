@@ -142,9 +142,6 @@
     "free": "Free",
     "total": "Total",
     "freeShippingHint": "Free shipping on orders from {{amount}}.",
-    "confirmedTitle": "Thank you, we received your order",
-    "orderNumber": "Order number",
-    "continueShopping": "Continue Shopping",
     "errors": {
       "fullName": "Enter your full name.",
       "email": "Enter a valid email, such as name@example.com.",
@@ -154,6 +151,15 @@
       "notes": "Use at most 200 characters.",
       "submit": "We couldn't place your order. Your cart and details are still here, so please try again."
     }
+  },
+  "orderPage": {
+    "title": "Thank you, we received your order",
+    "number": "Order number",
+    "date": "Order date",
+    "continueShopping": "Continue Shopping",
+    "notFoundTitle": "Order not found",
+    "notFoundText": "Check the order number in the link.",
+    "loginHint": "Did you order with an account?"
   },
   "footer": {
     "description": "Discover fashion for every moment.",

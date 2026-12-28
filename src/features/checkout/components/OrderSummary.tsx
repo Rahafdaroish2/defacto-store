@@ -7,9 +7,10 @@ import { FREE_SHIPPING_FROM } from '../utils/orderTotals'
 interface OrderSummaryProps {
   items: CartItem[]
   totals: OrderTotals
+  showShippingHint?: boolean
 }
 
-function OrderSummary({ items, totals }: OrderSummaryProps) {
+function OrderSummary({ items, totals, showShippingHint = false }: OrderSummaryProps) {
   const { t } = useTranslation()
 
   return (
@@ -59,7 +60,7 @@ function OrderSummary({ items, totals }: OrderSummaryProps) {
         </div>
       </dl>
 
-      {totals.shipping > 0 && (
+      {showShippingHint && totals.shipping > 0 && (
         <p className="mt-4 text-sm text-gray-500">
           {t('checkout.freeShippingHint', { amount: `$${FREE_SHIPPING_FROM}` })}
         </p>
