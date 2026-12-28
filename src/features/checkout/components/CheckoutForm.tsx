@@ -6,6 +6,7 @@ import { formatPrice } from '../../../utils/formatPrice'
 import { useAuthStore } from '../../auth/store/authStore'
 import { checkoutSchema } from '../schemas/checkoutSchema'
 import type { CheckoutValues } from '../schemas/checkoutSchema'
+import { useCheckoutDraftStore } from '../store/checkoutDraftStore'
 
 interface CheckoutFormProps {
   total: number
@@ -18,19 +19,25 @@ function CheckoutForm({ total, isSubmitting, hasFailed, onSubmit }: CheckoutForm
   const { t } = useTranslation()
   const user = useAuthStore((state) => state.user)
 
+  // Read once: the form owns the values after the first render
+  const { draft, saveDraft } = useCheckoutDraftStore.getState()
+
   const {
     register,
     handleSubmit,
+    getValues,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
-      fullName: user?.name ?? '',
-      email: user?.email ?? '',
       phone: '',
       city: '',
       address: '',
       notes: '',
+      ...draft,
+      // After login, the account fills what the user left empty
+      fullName: draft?.fullName || (user?.name ?? ''),
+      email: draft?.email || (user?.email ?? ''),
     },
   })
 
@@ -43,6 +50,7 @@ function CheckoutForm({ total, isSubmitting, hasFailed, onSubmit }: CheckoutForm
     <form
       noValidate
       onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+      onChange={() => saveDraft(getValues())}
       className="space-y-10"
     >
       <fieldset className="space-y-5">

@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 
@@ -14,18 +13,14 @@ function Footer() {
             DeFacto
           </Link>
 
-          <p className="mt-3 max-w-xs text-sm text-gray-600">
-            {t('footer.description')}
-          </p>
+          <p className="mt-3 max-w-xs text-sm text-gray-600">{t('footer.description')}</p>
         </div>
 
         {/* Plain text until these pages exist */}
 
         {/* Customer Service */}
         <div>
-          <h3 className="mb-4 font-semibold text-brand-black">
-            {t('footer.customerService')}
-          </h3>
+          <h3 className="mb-4 font-semibold text-brand-black">{t('footer.customerService')}</h3>
 
           <ul className="space-y-3 text-sm text-gray-600">
             <li>{t('footer.contactUs')}</li>
@@ -36,9 +31,7 @@ function Footer() {
 
         {/* About Us */}
         <div>
-          <h3 className="mb-4 font-semibold text-brand-black">
-            {t('footer.aboutUs')}
-          </h3>
+          <h3 className="mb-4 font-semibold text-brand-black">{t('footer.aboutUs')}</h3>
 
           <ul className="space-y-3 text-sm text-gray-600">
             <li>{t('footer.ourStory')}</li>

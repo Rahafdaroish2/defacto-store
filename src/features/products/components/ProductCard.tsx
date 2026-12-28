@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router'
 import { formatPrice } from '../../../utils/formatPrice'
 import type { Product } from '../types/product'
@@ -11,8 +10,7 @@ interface ProductCardProps {
 function ProductCard({ product }: ProductCardProps) {
   const originalPrice = product.compareAtPrice
 
-  const hasDiscount =
-    originalPrice !== undefined && originalPrice > product.price
+  const hasDiscount = originalPrice !== undefined && originalPrice > product.price
 
   const discountPercentage =
     hasDiscount && originalPrice !== undefined
@@ -58,7 +56,7 @@ function ProductCard({ product }: ProductCardProps) {
           </span>
 
           {hasDiscount && originalPrice !== undefined && (
-            <span className="text-sm text-gray-400 line-through">
+            <span className="text-sm text-gray-500 line-through">
               <bdi>{formatPrice(originalPrice)}</bdi>
             </span>
           )}

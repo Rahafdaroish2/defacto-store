@@ -1,12 +1,14 @@
-
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import QuantitySelector from '../../../components/ui/QuantitySelector'
 import { formatPrice } from '../../../utils/formatPrice'
-import type { Product } from '../types/product'
-import ProductImageGallery from './ProductImageGallery'
 import { useCartStore } from '../../cart/store/cartStore'
 import WishlistButton from '../../wishlist/components/WishlistButton'
+import type { Product } from '../types/product'
+import { findAvailableSize, getStock } from '../utils/variants'
+import ProductImageGallery from './ProductImageGallery'
+import ProductOptions from './ProductOptions'
 
 interface ProductDetailsProps {
   product: Product
@@ -22,64 +24,31 @@ function ProductDetails({ product }: ProductDetailsProps) {
   const { t } = useTranslation()
   const addItem = useCartStore((state) => state.addItem)
 
-  const [selectedColorId, setSelectedColorId] = useState(
-    product.colors[0]?.id ?? '',
+  const firstColorId = product.colors[0]?.id ?? ''
+  const [selectedColorId, setSelectedColorId] = useState(firstColorId)
+  const [selectedSize, setSelectedSize] = useState(
+    findAvailableSize(product, firstColorId) ?? product.sizes[0] ?? '',
   )
-
-  const initialSize =
-    product.sizes.find((size) =>
-      product.variants.some(
-        (variant) =>
-          variant.colorId === product.colors[0]?.id &&
-          variant.size === size &&
-          variant.stock > 0,
-      ),
-    ) ?? product.sizes[0] ?? ''
-
-  const [selectedSize, setSelectedSize] = useState(initialSize)
   const [quantity, setQuantity] = useState(1)
   const [cartMessage, setCartMessage] = useState<CartMessage | null>(null)
 
-  const selectedVariant = product.variants.find(
-    (variant) =>
-      variant.colorId === selectedColorId &&
-      variant.size === selectedSize,
-  )
-
-  const selectedColor = product.colors.find(
-    (color) => color.id === selectedColorId,
-  )
-
-  const stock = selectedVariant?.stock ?? 0
+  const selectedColor = product.colors.find((color) => color.id === selectedColorId)
+  const stock = getStock(product, selectedColorId, selectedSize)
   const isAvailable = stock > 0
 
-  const isSizeAvailable = (size: string) =>
-    product.variants.some(
-      (variant) =>
-        variant.colorId === selectedColorId &&
-        variant.size === size &&
-        variant.stock > 0,
-    )
+  const handleSizeChange = (size: string) => {
+    setSelectedSize(size)
+    setQuantity(1)
+    setCartMessage(null)
+  }
 
   const handleColorChange = (colorId: string) => {
     setSelectedColorId(colorId)
-    setQuantity(1)
-    setCartMessage(null)
-
-    const firstAvailableSize = product.sizes.find((size) =>
-      product.variants.some(
-        (variant) =>
-          variant.colorId === colorId &&
-          variant.size === size &&
-          variant.stock > 0,
-      ),
-    )
-
-    setSelectedSize(firstAvailableSize ?? '')
+    handleSizeChange(findAvailableSize(product, colorId) ?? '')
   }
 
   const handleAddToCart = () => {
-    if (!selectedVariant || !selectedColor || !isAvailable) {
+    if (!selectedColor || !isAvailable) {
       return
     }
 
@@ -106,7 +75,7 @@ function ProductDetails({ product }: ProductDetailsProps) {
       colorHex: selectedColor.hex,
       size: selectedSize,
       quantity,
-      stock: selectedVariant.stock,
+      stock,
     })
 
     // The store never goes above the stock, so check what really changed
@@ -116,143 +85,49 @@ function ProductDetails({ product }: ProductDetailsProps) {
 
   return (
     <div className="grid gap-10 md:grid-cols-2">
-      {/* Product Image Gallery */}
-      <ProductImageGallery
-        key={product.id}
-        images={product.images}
-        productName={product.name}
-      />
+      <ProductImageGallery images={product.images} productName={product.name} />
 
-      {/* Product Information */}
       <div className="space-y-6">
-        <h1 className="text-3xl font-bold text-brand-black">
-          {product.name}
-        </h1>
+        <h1 className="text-3xl font-bold text-brand-black">{product.name}</h1>
 
-        {/* Price */}
         <div className="flex items-center gap-3">
           <span className="text-xl font-semibold">
             <bdi>{formatPrice(product.price)}</bdi>
           </span>
 
-          {product.compareAtPrice !== undefined &&
-            product.compareAtPrice > product.price && (
-              <span className="text-base text-gray-400 line-through">
-                <bdi>{formatPrice(product.compareAtPrice)}</bdi>
-              </span>
-            )}
+          {product.compareAtPrice !== undefined && product.compareAtPrice > product.price && (
+            <span className="text-base text-gray-500 line-through">
+              <bdi>{formatPrice(product.compareAtPrice)}</bdi>
+            </span>
+          )}
         </div>
 
-        {/* Description */}
-        <p className="leading-7 text-gray-600">
-          {product.description}
-        </p>
+        <p className="leading-7 text-gray-600">{product.description}</p>
 
-        {/* Color Selection */}
-        <div className="space-y-3">
-          <h2 className="text-sm font-semibold">{t('productPage.selectColor')}</h2>
+        <ProductOptions
+          product={product}
+          selectedColorId={selectedColorId}
+          selectedSize={selectedSize}
+          onColorChange={handleColorChange}
+          onSizeChange={handleSizeChange}
+        />
 
-          <div className="flex flex-wrap gap-3">
-            {product.colors.map((color) => (
-              <button
-                key={color.id}
-                type="button"
-                onClick={() => handleColorChange(color.id)}
-                aria-label={t('productPage.colorOption', { color: color.name })}
-                aria-pressed={selectedColorId === color.id}
-                className={`flex items-center gap-2 border p-2 text-sm ${
-                  selectedColorId === color.id
-                    ? 'border-brand-black'
-                    : 'border-gray-300'
-                }`}
-              >
-                <span
-                  className="h-5 w-5 rounded-full border border-gray-300"
-                  style={{ backgroundColor: color.hex }}
-                />
-                {color.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Size Selection */}
-        <div className="space-y-3">
-          <h2 className="text-sm font-semibold">{t('productPage.selectSize')}</h2>
-
-          <div className="flex flex-wrap gap-2">
-            {product.sizes.map((size) => {
-              const available = isSizeAvailable(size)
-
-              return (
-                <button
-                  key={size}
-                  type="button"
-                  disabled={!available}
-                  onClick={() => {
-                    setSelectedSize(size)
-                    setQuantity(1)
-                    setCartMessage(null)
-                  }}
-                  aria-pressed={selectedSize === size}
-                  className={`border px-4 py-2 text-sm ${
-                    selectedSize === size
-                      ? 'border-brand-black bg-brand-black text-white'
-                      : 'border-gray-300 text-brand-black'
-                  } disabled:cursor-not-allowed disabled:opacity-30`}
-                >
-                  {size}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Stock Status */}
         <p className="text-sm">
-          {isAvailable
-            ? t('productPage.available', { count: stock })
-            : t('productPage.outOfStock')}
+          {isAvailable ? t('productPage.available', { count: stock }) : t('productPage.outOfStock')}
         </p>
 
-        {/* Quantity */}
         <div className="space-y-3">
           <h2 className="text-sm font-semibold">{t('productPage.quantity')}</h2>
 
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              disabled={!isAvailable || quantity <= 1}
-              onClick={() =>
-                setQuantity((previous) => previous - 1)
-              }
-              className="h-10 w-10 border border-gray-300 disabled:opacity-30"
-              aria-label={t('productPage.decrease')}
-            >
-              -
-            </button>
-
-            <span className="min-w-6 text-center">
-              {quantity}
-            </span>
-
-            <button
-              type="button"
-              disabled={!isAvailable || quantity >= stock}
-              onClick={() =>
-                setQuantity((previous) =>
-                  Math.min(previous + 1, stock),
-                )
-              }
-              className="h-10 w-10 border border-gray-300 disabled:opacity-30"
-              aria-label={t('productPage.increase')}
-            >
-              +
-            </button>
-          </div>
+          <QuantitySelector
+            quantity={quantity}
+            max={stock}
+            decreaseLabel={t('productPage.decrease')}
+            increaseLabel={t('productPage.increase')}
+            onChange={setQuantity}
+          />
         </div>
 
-        {/* Add to Cart and Wishlist */}
         <div className="flex gap-3">
           <button
             type="button"

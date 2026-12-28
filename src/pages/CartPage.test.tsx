@@ -7,7 +7,7 @@ import { renderApp } from '../test/renderApp'
 it('updates the count and the total with the quantity', async () => {
   useCartStore.getState().addItem(createCartItem({ price: 20 }))
   const user = renderApp('/cart')
-  expect(screen.getByText('1 item in your cart')).toBeInTheDocument()
+  expect(await screen.findByText('1 item in your cart')).toBeInTheDocument()
 
   await user.click(screen.getByRole('button', { name: 'Increase quantity of Test Shirt' }))
 
@@ -22,7 +22,7 @@ it('switches to Arabic: text, plural, direction and saved language', async () =>
 
   await user.click(screen.getByRole('button', { name: 'التبديل إلى العربية' }))
 
-  expect(screen.getByRole('heading', { name: 'سلة التسوق' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'سلة التسوق' })).toBeInTheDocument()
   expect(screen.getByText('قطعتان في سلتك')).toBeInTheDocument()
   expect(document.documentElement).toHaveAttribute('dir', 'rtl')
   expect(localStorage.getItem('defacto-language')).toBe('ar')

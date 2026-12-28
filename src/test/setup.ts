@@ -4,6 +4,7 @@ import { afterEach, beforeEach, vi } from 'vitest'
 import i18n from '../app/i18n'
 import { useAuthStore } from '../features/auth/store/authStore'
 import { useCartStore } from '../features/cart/store/cartStore'
+import { useCheckoutDraftStore } from '../features/checkout/store/checkoutDraftStore'
 import { useWishlistStore } from '../features/wishlist/store/wishlistStore'
 
 // Same behaviour without the 500 ms wait
@@ -18,6 +19,7 @@ window.scrollTo = vi.fn()
 beforeEach(async () => {
   useAuthStore.setState(useAuthStore.getInitialState(), true)
   useCartStore.setState(useCartStore.getInitialState(), true)
+  useCheckoutDraftStore.setState(useCheckoutDraftStore.getInitialState(), true)
   useWishlistStore.setState(useWishlistStore.getInitialState(), true)
   await i18n.changeLanguage('en')
   localStorage.clear()

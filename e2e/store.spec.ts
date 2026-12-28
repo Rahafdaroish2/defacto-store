@@ -43,6 +43,7 @@ test('a new customer registers during checkout, and only they can see the order'
 }) => {
   await addProductToCart(page)
   await page.getByRole('link', { name: 'Checkout' }).click()
+  await page.getByLabel('City').fill('Nablus')
   await page.getByRole('main').getByRole('link', { name: 'Log In' }).click()
   await page.getByRole('link', { name: 'Create one' }).click()
   await page.getByLabel('Full Name').fill('New Customer')
@@ -53,6 +54,8 @@ test('a new customer registers during checkout, and only they can see the order'
 
   await expect(page).toHaveURL('/checkout')
   await expect(page.getByLabel('Full Name')).toHaveValue('New Customer')
+  // Typed before leaving for the register page
+  await expect(page.getByLabel('City')).toHaveValue('Nablus')
   await fillDelivery(page)
   await page.getByRole('button', { name: /Place Order/ }).click()
   await expect(page.getByRole('heading', orderConfirmation)).toBeVisible()
@@ -77,6 +80,28 @@ test('filters stay in the URL after opening a product and going back', async ({ 
 
   await expect(page).toHaveURL('/products?category=jackets&sort=price-low')
   await expect(cards).toHaveCount(2)
+})
+
+test('a page that fails to download can be retried', async ({ page }) => {
+  await page.route('**/assets/ProductsPage-*.js', (route) => route.abort())
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Shop', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Something went wrong')
+
+  await page.unroute('**/assets/ProductsPage-*.js')
+  await page.getByRole('button', { name: 'Try Again' }).click()
+  await expect(page.getByRole('heading', { name: 'All Products' })).toBeVisible()
+})
+
+test('keyboard users can skip the header', async ({ page }) => {
+  await page.goto('/cart')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('main').getByRole('link')).toBeFocused()
 })
 
 test.describe('on a phone', () => {

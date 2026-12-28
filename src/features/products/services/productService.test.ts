@@ -78,6 +78,11 @@ describe('productService.search', () => {
     expect(await search('spaceship')).toEqual([])
   })
 
-  // Known gap since T21
-  it.todo('finds Arabic words that start with "ال"')
+  it('ignores the Arabic article "ال"', async () => {
+    const names = await search('الجاكيت')
+
+    expect(names).toContain('Classic Biker Jacket')
+    expect(names).toEqual(await search('جاكيت'))
+    expect(await search('الجاكيت الأسود')).toEqual(await search('جاكيت أسود'))
+  })
 })

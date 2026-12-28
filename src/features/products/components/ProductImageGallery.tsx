@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -7,10 +6,7 @@ interface ProductImageGalleryProps {
   productName: string
 }
 
-function ProductImageGallery({
-  images,
-  productName,
-}: ProductImageGalleryProps) {
+function ProductImageGallery({ images, productName }: ProductImageGalleryProps) {
   const { t } = useTranslation()
   const [selectedImage, setSelectedImage] = useState(0)
 
@@ -44,16 +40,10 @@ function ProductImageGallery({
               aria-label={t('productPage.viewImage', { number: index + 1 })}
               aria-pressed={selectedImage === index}
               className={`w-20 overflow-hidden border-2 ${
-                selectedImage === index
-                  ? 'border-brand-black'
-                  : 'border-transparent'
+                selectedImage === index ? 'border-brand-black' : 'border-transparent'
               }`}
             >
-              <img
-                src={image}
-                alt=""
-                className="aspect-3/4 w-full object-cover"
-              />
+              <img src={image} alt="" className="aspect-3/4 w-full object-cover" />
             </button>
           ))}
         </div>

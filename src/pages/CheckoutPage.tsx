@@ -9,6 +9,7 @@ import OrderSummary from '../features/checkout/components/OrderSummary'
 import type { CheckoutValues } from '../features/checkout/schemas/checkoutSchema'
 import { orderQueries } from '../features/checkout/services/orderQueries'
 import { orderService } from '../features/checkout/services/orderService'
+import { useCheckoutDraftStore } from '../features/checkout/store/checkoutDraftStore'
 import { getOrderTotals } from '../features/checkout/utils/orderTotals'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -22,6 +23,7 @@ function CheckoutPage() {
   const user = useAuthStore((state) => state.user)
   const items = useCartStore((state) => state.items)
   const clearCart = useCartStore((state) => state.clearCart)
+  const clearDraft = useCheckoutDraftStore((state) => state.clearDraft)
 
   // The button is disabled only after the next render, so a fast double click
   // could send two orders. A ref changes immediately.
@@ -33,6 +35,7 @@ function CheckoutPage() {
       // We already have the order, so its page can show it without another request
       queryClient.setQueryData(orderQueries.detail(order.number, order.userId).queryKey, order)
       clearCart()
+      clearDraft()
       // replace: Back must not return to a form that was already sent
       void navigate(`/orders/${order.number}`, { replace: true })
     },

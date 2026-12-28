@@ -76,13 +76,13 @@ export const products: Product[] = [
     price: 49.99,
     compareAtPrice: 59.99,
     category: 'jeans',
-    
-images: [
-  'https://images.unsplash.com/photo-1542272604-787c3835535d?w=900',
-  'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=900',
-  'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=900',
-  'https://images.unsplash.com/photo-1475178626620-a4d074967452?w=900',
-],
+
+    images: [
+      'https://images.unsplash.com/photo-1542272604-787c3835535d?w=900',
+      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=900',
+      'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=900',
+      'https://images.unsplash.com/photo-1475178626620-a4d074967452?w=900',
+    ],
 
     colors: [
       { id: 'blue', name: 'Blue', hex: '#315A85' },
@@ -114,9 +114,7 @@ images: [
     compareAtPrice: 89.99,
     category: 'jackets',
     images: ['https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=900'],
-    colors: [
-      { id: 'rust', name: 'Rust', hex: '#A6532F' },
-    ],
+    colors: [{ id: 'rust', name: 'Rust', hex: '#A6532F' }],
     sizes: ['S', 'M', 'L', 'XL'],
     variants: [
       { id: 'rust-s', colorId: 'rust', size: 'S', stock: 4 },
@@ -138,9 +136,7 @@ images: [
     price: 119.99,
     category: 'jackets',
     images: ['https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900'],
-    colors: [
-      { id: 'black', name: 'Black', hex: '#000000' },
-    ],
+    colors: [{ id: 'black', name: 'Black', hex: '#000000' }],
     sizes: ['S', 'M', 'L', 'XL'],
     variants: [
       { id: 'black-s', colorId: 'black', size: 'S', stock: 2 },
@@ -162,9 +158,7 @@ images: [
     price: 79.99,
     category: 'dresses',
     images: ['https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=900'],
-    colors: [
-      { id: 'red', name: 'Red', hex: '#C8102E' },
-    ],
+    colors: [{ id: 'red', name: 'Red', hex: '#C8102E' }],
     sizes: ['S', 'M', 'L'],
     variants: [
       { id: 'red-s', colorId: 'red', size: 'S', stock: 5 },
@@ -186,9 +180,7 @@ images: [
     compareAtPrice: 44.99,
     category: 'shirts',
     images: ['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=900'],
-    colors: [
-      { id: 'blue', name: 'Blue', hex: '#315A85' },
-    ],
+    colors: [{ id: 'blue', name: 'Blue', hex: '#315A85' }],
     sizes: ['S', 'M', 'L', 'XL'],
     variants: [
       { id: 'blue-s', colorId: 'blue', size: 'S', stock: 6 },
@@ -210,9 +202,7 @@ images: [
     price: 32.99,
     category: 'hoodies',
     images: ['https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=900'],
-    colors: [
-      { id: 'white', name: 'White', hex: '#FFFFFF' },
-    ],
+    colors: [{ id: 'white', name: 'White', hex: '#FFFFFF' }],
     sizes: ['S', 'M', 'L', 'XL'],
     variants: [
       { id: 'white-s', colorId: 'white', size: 'S', stock: 10 },
