@@ -55,6 +55,41 @@
     "empty": "لا توجد منتجات مطابقة. تأكد من الإملاء أو جرّب كلمة أعم.",
     "browseProducts": "تصفح كل المنتجات"
   },
+  "productsPage": {
+    "title": "كل المنتجات",
+    "subtitle": "اكتشف أحدث مجموعاتنا.",
+    "count_zero": "لا توجد منتجات",
+    "count_one": "منتج واحد",
+    "count_two": "منتجان",
+    "count_few": "{{count}} منتجات",
+    "count_many": "{{count}} منتجًا",
+    "count_other": "{{count}} منتج",
+    "filters": "الفلاتر",
+    "closeFilters": "إغلاق الفلاتر",
+    "clearFilters": "مسح الفلاتر",
+    "category": "الفئة",
+    "allCategories": "كل الفئات",
+    "maxPrice": "أعلى سعر:",
+    "colors": "الألوان",
+    "sizes": "المقاسات",
+    "sortLabel": "ترتيب المنتجات",
+    "sort": {
+      "recommended": "مقترح",
+      "newest": "الأحدث",
+      "price-low": "السعر: من الأقل",
+      "price-high": "السعر: من الأعلى",
+      "top-rated": "الأعلى تقييمًا",
+      "biggest-discount": "أكبر خصم"
+    },
+    "emptyTitle": "لا توجد منتجات تطابق الفلاتر",
+    "emptyText": "جرّب سعرًا أعلى، أو أزل لونًا أو مقاسًا."
+  },
+  "pagination": {
+    "label": "الصفحات",
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "الصفحة {{page}}"
+  },
   "footer": {
     "description": "اكتشف الأزياء المناسبة لكل لحظة.",
     "customerService": "خدمة العملاء",

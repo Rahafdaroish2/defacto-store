@@ -47,6 +47,37 @@
     "empty": "No matching products. Check the spelling or try a more general word.",
     "browseProducts": "Browse All Products"
   },
+  "productsPage": {
+    "title": "All Products",
+    "subtitle": "Discover our latest fashion collection.",
+    "count_one": "{{count}} product",
+    "count_other": "{{count}} products",
+    "filters": "Filters",
+    "closeFilters": "Close Filters",
+    "clearFilters": "Clear Filters",
+    "category": "Category",
+    "allCategories": "All Categories",
+    "maxPrice": "Maximum Price:",
+    "colors": "Colors",
+    "sizes": "Sizes",
+    "sortLabel": "Sort products",
+    "sort": {
+      "recommended": "Recommended",
+      "newest": "Newest",
+      "price-low": "Price: Low to High",
+      "price-high": "Price: High to Low",
+      "top-rated": "Top Rated",
+      "biggest-discount": "Biggest Discount"
+    },
+    "emptyTitle": "No products match your filters",
+    "emptyText": "Try a higher price, or remove a color or size."
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}}"
+  },
   "footer": {
     "description": "Discover fashion for every moment.",
     "customerService": "Customer Service",
