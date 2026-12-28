@@ -43,7 +43,8 @@ function Footer() {
 
       {/* Copyright */}
       <div className="mx-auto mt-10 max-w-7xl border-t border-gray-200 pt-6 text-center text-sm text-gray-500">
-        {t('footer.copyright')}
+        <p>{t('footer.copyright')}</p>
+        <p className="mt-2">{t('footer.disclaimer')}</p>
       </div>
     </footer>
   )
