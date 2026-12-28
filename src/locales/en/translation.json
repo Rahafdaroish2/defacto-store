@@ -33,7 +33,9 @@
     "men": "Men",
     "kids": "Kids",
     "girls": "Girls",
-    "boys": "Boys"
+    "boys": "Boys",
+    "accessories": "Accessories",
+    "perfumes": "Perfumes"
   },
   "categories": {
     "t-shirts": "T-Shirts",
@@ -43,7 +45,14 @@
     "dresses": "Dresses",
     "shirts": "Shirts",
     "trousers": "Trousers",
-    "knitwear": "Knitwear"
+    "knitwear": "Knitwear",
+    "bags": "Bags",
+    "belts": "Belts",
+    "sunglasses": "Sunglasses",
+    "hats": "Hats",
+    "women-perfumes": "Women's Perfumes",
+    "men-perfumes": "Men's Perfumes",
+    "unisex-perfumes": "Unisex Perfumes"
   },
   "searchPage": {
     "title": "Search",
@@ -79,9 +88,16 @@
       "biggest-discount": "Biggest Discount"
     },
     "emptyTitle": "No products match your filters",
-    "emptyText": "Try a higher price, or remove a color or size.",
+    "emptyText": "Try a wider price range, or remove a filter.",
     "departments": "Departments",
-    "allDepartments": "All"
+    "allDepartments": "All",
+    "minPrice": "Minimum Price:",
+    "volumes": "Volumes",
+    "rating": "Rating",
+    "anyRating": "Any Rating",
+    "minRating": "{{rating}} stars and up",
+    "onSale": "On sale",
+    "inStock": "In stock"
   },
   "pagination": {
     "label": "Pages",
@@ -183,7 +199,8 @@
     "increase": "Increase quantity of {{name}}",
     "remove": "Remove",
     "removeProduct": "Remove {{name}} from cart",
-    "shippingNote": "Shipping is calculated at checkout."
+    "shippingNote": "Shipping is calculated at checkout.",
+    "volume": "Volume: {{size}}"
   },
   "productPage": {
     "selectColor": "Select Color",
@@ -191,7 +208,7 @@
     "selectSize": "Select Size",
     "available_one": "{{count}} item available",
     "available_other": "{{count}} items available",
-    "outOfStock": "This color and size combination is out of stock.",
+    "outOfStock": "Out of stock.",
     "quantity": "Quantity",
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
@@ -203,7 +220,9 @@
     "viewImage": "View image {{number}}",
     "notFoundTitle": "Product Not Found",
     "notFoundText": "Sorry, we couldn't find this product.",
-    "backToProducts": "Back to Products"
+    "backToProducts": "Back to Products",
+    "selectVolume": "Select Volume",
+    "soldOut": "Sold Out"
   },
   "notFoundPage": {
     "title": "Page Not Found",
@@ -222,5 +241,13 @@
     "privacyPolicy": "Privacy Policy",
     "copyright": "© 2026 DeFacto Store. All rights reserved.",
     "disclaimer": "A learning project with demo data. Not affiliated with the DeFacto company."
+  },
+  "sizes": {
+    "oneSize": "One Size",
+    "volume": "{{value}} ml"
+  },
+  "rating": {
+    "label_one": "Rated {{rating}} out of 5 from {{count}} review",
+    "label_other": "Rated {{rating}} out of 5 from {{count}} reviews"
   }
 }

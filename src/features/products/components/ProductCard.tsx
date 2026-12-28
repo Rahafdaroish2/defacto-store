@@ -2,6 +2,8 @@ import { Link } from 'react-router'
 import { formatPrice } from '../../../utils/formatPrice'
 import { useLocalizedText } from '../../../utils/localizedText'
 import type { Product } from '../types/product'
+import { useTranslation } from 'react-i18next'
+import Rating from './Rating'
 import WishlistButton from '../../wishlist/components/WishlistButton'
 
 interface ProductCardProps {
@@ -9,8 +11,11 @@ interface ProductCardProps {
 }
 
 function ProductCard({ product }: ProductCardProps) {
+  const { t } = useTranslation()
   const localize = useLocalizedText()
   const name = localize(product.name)
+
+  const isSoldOut = product.variants.every((variant) => variant.stock === 0)
 
   const originalPrice = product.compareAtPrice
 
@@ -39,6 +44,12 @@ function ProductCard({ product }: ProductCardProps) {
           </span>
         )}
 
+        {isSoldOut && (
+          <span className="absolute inset-x-0 bottom-0 bg-brand-black py-2 text-center text-xs font-semibold text-white">
+            {t('productPage.soldOut')}
+          </span>
+        )}
+
         <WishlistButton
           productId={product.id}
           productName={name}
@@ -54,7 +65,11 @@ function ProductCard({ product }: ProductCardProps) {
           {name}
         </Link>
 
-        <div className="flex items-center gap-2">
+        {product.rating !== undefined && (
+          <Rating rating={product.rating} reviewCount={product.reviewCount} />
+        )}
+
+        <div className="flex flex-wrap items-center gap-2">
           <span className="font-semibold text-brand-black">
             <bdi>{formatPrice(product.price)}</bdi>
           </span>

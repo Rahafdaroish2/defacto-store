@@ -10,18 +10,25 @@ import ProductGridSkeleton from '../features/products/components/ProductGridSkel
 import { useProductFilters } from '../features/products/hooks/useProductFilters'
 import { productQueries } from '../features/products/services/productQueries'
 import { PRODUCT_SORTS } from '../features/products/types/productFilters'
-import type { ProductFilterOptions, ProductSort } from '../features/products/types/productFilters'
+import type {
+  FilterOptionsByDepartment,
+  ProductSort,
+} from '../features/products/types/productFilters'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 // The filters in the URL can only be validated once the options are known
 function ProductsPage() {
-  const { data: options, isLoadingError, refetch } = useQuery(productQueries.filterOptions())
+  const {
+    data: optionsByDepartment,
+    isLoadingError,
+    refetch,
+  } = useQuery(productQueries.filterOptions())
 
   if (isLoadingError) {
     return <ErrorMessage onRetry={() => void refetch()} />
   }
 
-  if (!options) {
+  if (!optionsByDepartment) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <ProductGridSkeleton count={12} />
@@ -29,27 +36,36 @@ function ProductsPage() {
     )
   }
 
-  return <ProductListing options={options} />
+  return <ProductListing optionsByDepartment={optionsByDepartment} />
 }
 
-function ProductListing({ options }: { options: ProductFilterOptions }) {
+interface ProductListingProps {
+  optionsByDepartment: FilterOptionsByDepartment
+}
+
+function ProductListing({ optionsByDepartment }: ProductListingProps) {
   const { t } = useTranslation()
 
   // Local UI state: not worth sharing in a link
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   const {
+    options,
     filters,
     activeFilterCount,
     setDepartment,
     setCategory,
+    setMinPrice,
     setMaxPrice,
+    setMinRating,
+    setOnSale,
+    setInStock,
     setSort,
     toggleColor,
     toggleSize,
     clearFilters,
     getPageHref,
-  } = useProductFilters(options)
+  } = useProductFilters(optionsByDepartment)
 
   // "Women – Dresses", or only the part that is chosen
   const title =
@@ -118,7 +134,11 @@ function ProductListing({ options }: { options: ProductFilterOptions }) {
           options={options}
           filters={filters}
           onCategoryChange={setCategory}
+          onMinPriceChange={setMinPrice}
           onMaxPriceChange={setMaxPrice}
+          onMinRatingChange={setMinRating}
+          onOnSaleChange={setOnSale}
+          onInStockChange={setInStock}
           onColorToggle={toggleColor}
           onSizeToggle={toggleSize}
           onClear={clearFilters}

@@ -6,10 +6,12 @@ import { getOrderTotals } from '../features/checkout/utils/orderTotals'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { formatPrice } from '../utils/formatPrice'
 import { useLocalizedText } from '../utils/localizedText'
+import { isVolume, useSizeLabel } from '../utils/sizeLabel'
 
 function CartPage() {
   const { t } = useTranslation()
   const localize = useLocalizedText()
+  const getSizeLabel = useSizeLabel()
   usePageTitle(t('cart'))
 
   const items = useCartStore((state) => state.items)
@@ -51,13 +53,17 @@ function CartPage() {
                   {localize(item.name)}
                 </Link>
 
-                <p className="text-sm text-gray-500">
-                  {t('cartPage.color', { color: localize(item.colorName) })}
-                </p>
+                {item.colorName && (
+                  <p className="text-sm text-gray-500">
+                    {t('cartPage.color', { color: localize(item.colorName) })}
+                  </p>
+                )}
 
                 {/* The invisible isolate marks keep "4-5Y" from turning into "5Y-4" in Arabic */}
                 <p className="text-sm text-gray-500">
-                  {t('cartPage.size', { size: `\u2068${item.size}\u2069` })}
+                  {t(isVolume(item.size) ? 'cartPage.volume' : 'cartPage.size', {
+                    size: `\u2068${getSizeLabel(item.size)}\u2069`,
+                  })}
                 </p>
 
                 <QuantitySelector

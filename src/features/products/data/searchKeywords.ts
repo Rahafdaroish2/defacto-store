@@ -5,6 +5,9 @@ export const searchKeywords: Record<string, string[]> = {
   girls: ['kids', 'children', 'بنات', 'بناتي', 'أطفال'],
   boys: ['kids', 'children', 'أولاد', 'ولادي', 'صبيان', 'أطفال'],
 
+  accessories: ['accessory', 'إكسسوارات', 'إكسسوار'],
+  perfumes: ['perfume', 'fragrance', 'عطر', 'عطور'],
+
   't-shirts': ['tee', 'shirt', 'تيشيرت', 'تيشرت', 'تيشيرتات'],
   hoodies: ['هودي', 'هوديز', 'سويت شيرت'],
   jeans: ['denim', 'pants', 'جينز', 'بنطلون'],
@@ -13,6 +16,13 @@ export const searchKeywords: Record<string, string[]> = {
   knitwear: ['sweater', 'wool', 'كنزة', 'صوف', 'تريكو'],
   dresses: ['فستان', 'فساتين'],
   shirts: ['قميص', 'قمصان'],
+  bags: ['bag', 'handbag', 'شنطة', 'شنط', 'حقيبة', 'حقائب'],
+  belts: ['belt', 'حزام', 'أحزمة'],
+  sunglasses: ['glasses', 'نظارة', 'نظارات'],
+  hats: ['hat', 'cap', 'قبعة', 'قبعات', 'طاقية'],
+  'women-perfumes': ['women', 'نسائي', 'نساء'],
+  'men-perfumes': ['men', 'رجالي', 'رجال'],
+  'unisex-perfumes': ['unisex', 'للجنسين'],
 
   black: ['سوداء'],
   white: ['بيضاء'],

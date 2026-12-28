@@ -12,6 +12,8 @@ const navItems = [
   { to: '/products?department=women', label: 'departments.women' },
   { to: '/products?department=men', label: 'departments.men' },
   { to: '/products?department=kids', label: 'departments.kids' },
+  { to: '/products?department=accessories', label: 'departments.accessories' },
+  { to: '/products?department=perfumes', label: 'departments.perfumes' },
   { to: '/products', label: 'shop' },
 ]
 
@@ -54,7 +56,7 @@ function Header() {
           DeFacto
         </Link>
 
-        <nav className="order-3 flex w-full items-center flex-wrap justify-center gap-x-5 gap-y-2 border-t border-gray-200 pt-3 md:order-none md:w-auto md:border-0 md:pt-0">
+        <nav className="order-3 flex w-full items-center flex-wrap justify-center gap-x-5 gap-y-2 border-t border-gray-200 pt-3 lg:order-none lg:w-auto lg:border-0 lg:pt-0">
           {navItems.map(({ to, label }) => (
             <Link
               key={to}
