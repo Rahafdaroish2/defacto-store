@@ -1,0 +1,215 @@
+{
+  "announcement": "Special Offers — Discover Our New Collection",
+  "home": "Home",
+  "shop": "Shop",
+  "skipToContent": "Skip to content",
+  "search": "Search",
+  "account": "My Account",
+  "wishlist": "Wishlist",
+  "cart": "Shopping Cart",
+  "wishlistPage": {
+    "title": "My Wishlist",
+    "count_one": "{{count}} saved product",
+    "count_other": "{{count}} saved products",
+    "empty": "Your wishlist is currently empty.",
+    "browseProducts": "Browse Products",
+    "clear": "Clear Wishlist",
+    "remove": "Remove",
+    "addProduct": "Add {{name}} to wishlist",
+    "removeProduct": "Remove {{name}} from wishlist"
+  },
+  "homePage": {
+    "heroTitle": "Everyday Style, Made Simple",
+    "heroText": "Fresh pieces for every season, picked to mix and match.",
+    "shopNow": "Shop Now",
+    "categories": "Shop by Category",
+    "featured": "Featured Products",
+    "newArrivals": "New Arrivals",
+    "bestSellers": "Best Sellers",
+    "viewAll": "View All"
+  },
+  "categories": {
+    "t-shirts": "T-Shirts",
+    "hoodies": "Hoodies",
+    "jeans": "Jeans",
+    "jackets": "Jackets",
+    "dresses": "Dresses",
+    "shirts": "Shirts"
+  },
+  "searchPage": {
+    "title": "Search",
+    "label": "Search products",
+    "placeholder": "Search by name, category or color",
+    "prompt": "Type what you are looking for to see matching products.",
+    "resultsFor": "Results for “{{query}}”",
+    "count_one": "{{count}} product found",
+    "count_other": "{{count}} products found",
+    "empty": "No matching products. Check the spelling or try a more general word.",
+    "browseProducts": "Browse All Products"
+  },
+  "productsPage": {
+    "title": "All Products",
+    "subtitle": "Discover our latest fashion collection.",
+    "count_one": "{{count}} product",
+    "count_other": "{{count}} products",
+    "filters": "Filters",
+    "closeFilters": "Close Filters",
+    "clearFilters": "Clear Filters",
+    "category": "Category",
+    "allCategories": "All Categories",
+    "maxPrice": "Maximum Price:",
+    "colors": "Colors",
+    "sizes": "Sizes",
+    "sortLabel": "Sort products",
+    "sort": {
+      "recommended": "Recommended",
+      "newest": "Newest",
+      "price-low": "Price: Low to High",
+      "price-high": "Price: High to Low",
+      "top-rated": "Top Rated",
+      "biggest-discount": "Biggest Discount"
+    },
+    "emptyTitle": "No products match your filters",
+    "emptyText": "Try a higher price, or remove a color or size."
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}}"
+  },
+  "request": {
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "errorText": "We couldn't load this content. Please try again.",
+    "retry": "Try Again"
+  },
+  "auth": {
+    "name": "Full Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "submitting": "Please wait…",
+    "demoNotice": "Demo store: accounts are saved in this browser only. Do not use a real password.",
+    "login": {
+      "title": "Log In",
+      "submit": "Log In",
+      "switchText": "Don't have an account?",
+      "switchLink": "Create one"
+    },
+    "register": {
+      "title": "Create Account",
+      "submit": "Create Account",
+      "switchText": "Already have an account?",
+      "switchLink": "Log in"
+    },
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter a valid email, such as name@example.com.",
+      "password": "Enter your password.",
+      "passwordLength": "Use at least {{min}} characters.",
+      "confirmPassword": "The two passwords do not match.",
+      "email-taken": "An account with this email already exists. Log in instead.",
+      "invalid-credentials": "The email or password is incorrect.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "accountPage": {
+    "greeting": "Hello, {{name}}",
+    "logout": "Log Out"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "haveAccount": "Have an account?",
+    "contact": "Contact Details",
+    "fullName": "Full Name",
+    "email": "Email",
+    "phone": "Phone Number",
+    "delivery": "Delivery Address",
+    "city": "City",
+    "address": "Street and Building",
+    "notes": "Delivery Notes (optional)",
+    "payment": "Payment",
+    "cashOnDelivery": "Cash on Delivery",
+    "cashOnDeliveryText": "Pay when your order arrives.",
+    "placeOrder": "Place Order",
+    "placingOrder": "Placing your order…",
+    "demoNotice": "Demo store: nothing is sold or delivered, and your details stay in this browser.",
+    "summary": "Order Summary",
+    "quantity": "Quantity: {{quantity}}",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total",
+    "freeShippingHint": "Free shipping on orders from {{amount}}.",
+    "errors": {
+      "fullName": "Enter your full name.",
+      "email": "Enter a valid email, such as name@example.com.",
+      "phone": "Enter a phone number with 8 to 15 digits.",
+      "city": "Enter your city.",
+      "address": "Enter your street and building.",
+      "notes": "Use at most 200 characters.",
+      "submit": "We couldn't place your order. Your cart and details are still here, so please try again."
+    }
+  },
+  "orderPage": {
+    "title": "Thank you, we received your order",
+    "number": "Order number",
+    "date": "Order date",
+    "continueShopping": "Continue Shopping",
+    "notFoundTitle": "Order not found",
+    "notFoundText": "Check the order number in the link.",
+    "loginHint": "Did you order with an account?"
+  },
+  "cartPage": {
+    "empty": "Your cart is currently empty.",
+    "continueShopping": "Continue Shopping",
+    "count_one": "{{count}} item in your cart",
+    "count_other": "{{count}} items in your cart",
+    "color": "Color: {{color}}",
+    "size": "Size: {{size}}",
+    "decrease": "Decrease quantity of {{name}}",
+    "increase": "Increase quantity of {{name}}",
+    "remove": "Remove",
+    "removeProduct": "Remove {{name}} from cart",
+    "shippingNote": "Shipping is calculated at checkout."
+  },
+  "productPage": {
+    "selectColor": "Select Color",
+    "colorOption": "Color: {{color}}",
+    "selectSize": "Select Size",
+    "available_one": "{{count}} item available",
+    "available_other": "{{count}} items available",
+    "outOfStock": "This color and size combination is out of stock.",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "addToCart": "Add to Cart",
+    "added": "Added. Quantity in your cart: {{count}}",
+    "cartFull": "Your cart already has everything in stock. Quantity: {{count}}",
+    "viewCart": "View Cart",
+    "noImage": "No image available",
+    "viewImage": "View image {{number}}",
+    "notFoundTitle": "Product Not Found",
+    "notFoundText": "Sorry, we couldn't find this product.",
+    "backToProducts": "Back to Products"
+  },
+  "notFoundPage": {
+    "title": "Page Not Found",
+    "text": "The link may be wrong, or the page may have moved.",
+    "backHome": "Back to Home"
+  },
+  "footer": {
+    "description": "Discover fashion for every moment.",
+    "customerService": "Customer Service",
+    "contactUs": "Contact Us",
+    "faq": "FAQ",
+    "shippingReturns": "Shipping & Returns",
+    "aboutUs": "About Us",
+    "ourStory": "Our Story",
+    "careers": "Careers",
+    "privacyPolicy": "Privacy Policy",
+    "copyright": "© 2026 DeFacto Store. All rights reserved.",
+    "disclaimer": "A learning project with demo data. Not affiliated with the DeFacto company."
+  }
+}
