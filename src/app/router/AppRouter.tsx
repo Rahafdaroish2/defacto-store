@@ -1,22 +1,25 @@
-import { Routes, Route, Link } from 'react-router'
+
+import { Routes, Route } from 'react-router'
+import AppLayout from '../../components/layout/AppLayout'
 import HomePage from '../../pages/HomePage'
 import ProductsPage from '../../pages/ProductsPage'
+import ProductDetailsPage from '../../pages/ProductDetailsPage'
 import NotFoundPage from '../../pages/NotFoundPage'
+import CartPage from '../../pages/CartPage'
+import WishlistPage from '../../pages/WishlistPage'
 
 function AppRouter() {
   return (
-    <div>
-      <nav>
-        <Link to="/">Home</Link>
-        <Link to="/products">Products</Link>
-      </nav>
-
-      <Routes>
+    <Routes>
+      <Route element={<AppLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/products" element={<ProductsPage />} />
+       <Route path="/cart" element={<CartPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/products/:slug" element={<ProductDetailsPage />} />
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </div>
+      </Route>
+    </Routes>
   )
 }
 

@@ -1,0 +1,37 @@
+
+{
+  "announcement": "عروض خاصة — اكتشف مجموعتنا الجديدة",
+  "home": "الرئيسية",
+  "shop": "تسوق",
+  "search": "بحث",
+  "account": "حسابي",
+  "wishlist": "المفضلة",
+  "cart": "سلة التسوق",
+  "wishlistPage": {
+    "title": "المفضلة",
+    "count_zero": "لا توجد منتجات محفوظة",
+    "count_one": "منتج واحد محفوظ",
+    "count_two": "منتجان محفوظان",
+    "count_few": "{{count}} منتجات محفوظة",
+    "count_many": "{{count}} منتجًا محفوظًا",
+    "count_other": "{{count}} منتج محفوظ",
+    "empty": "قائمة المفضلة فارغة حاليًا.",
+    "browseProducts": "تصفح المنتجات",
+    "clear": "إفراغ المفضلة",
+    "remove": "إزالة",
+    "addProduct": "إضافة {{name}} إلى المفضلة",
+    "removeProduct": "إزالة {{name}} من المفضلة"
+  },
+  "footer": {
+    "description": "اكتشف الأزياء المناسبة لكل لحظة.",
+    "customerService": "خدمة العملاء",
+    "contactUs": "اتصل بنا",
+    "faq": "الأسئلة الشائعة",
+    "shippingReturns": "الشحن والإرجاع",
+    "aboutUs": "من نحن",
+    "ourStory": "قصتنا",
+    "careers": "الوظائف",
+    "privacyPolicy": "سياسة الخصوصية",
+    "copyright": "© 2026 متجر DeFacto. جميع الحقوق محفوظة."
+  }
+}

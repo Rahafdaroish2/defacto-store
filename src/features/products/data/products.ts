@@ -1,0 +1,113 @@
+import type { Product } from '../types/product'
+
+export const products: Product[] = [
+  {
+    id: 'prod-001',
+    slug: 'classic-cotton-t-shirt',
+    name: 'Classic Cotton T-Shirt',
+    description: 'A comfortable everyday cotton t-shirt.',
+    price: 19.99,
+    compareAtPrice: 29.99,
+    category: 't-shirts',
+
+    images: [
+      'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900',
+      'https://images.unsplash.com/photo-1578681994506-b8f463449011?w=900',
+      'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900&sat=-30',
+      'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=900',
+    ],
+
+    colors: [
+      { id: 'black', name: 'Black', hex: '#000000' },
+      { id: 'white', name: 'White', hex: '#FFFFFF' },
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    variants: [
+      { id: 'black-s', colorId: 'black', size: 'S', stock: 8 },
+      { id: 'black-m', colorId: 'black', size: 'M', stock: 12 },
+      { id: 'black-l', colorId: 'black', size: 'L', stock: 5 },
+      { id: 'black-xl', colorId: 'black', size: 'XL', stock: 3 },
+      { id: 'white-s', colorId: 'white', size: 'S', stock: 6 },
+      { id: 'white-m', colorId: 'white', size: 'M', stock: 0 },
+      { id: 'white-l', colorId: 'white', size: 'L', stock: 4 },
+      { id: 'white-xl', colorId: 'white', size: 'XL', stock: 2 },
+    ],
+    rating: 4.5,
+    reviewCount: 128,
+    isFeatured: true,
+    isNew: false,
+    isBestSeller: true,
+  },
+  {
+    id: 'prod-002',
+    slug: 'oversized-hoodie',
+    name: 'Oversized Hoodie',
+    description: 'A relaxed-fit hoodie for everyday comfort.',
+    price: 39.99,
+    category: 'hoodies',
+
+    images: [
+      'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900',
+      'https://images.unsplash.com/photo-1578681994506-b8f463449011?w=900',
+      'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900&sat=-30',
+      'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=900',
+    ],
+    colors: [
+      { id: 'gray', name: 'Gray', hex: '#808080' },
+      { id: 'black', name: 'Black', hex: '#000000' },
+    ],
+    sizes: ['S', 'M', 'L', 'XL'],
+    variants: [
+      { id: 'gray-s', colorId: 'gray', size: 'S', stock: 4 },
+      { id: 'gray-m', colorId: 'gray', size: 'M', stock: 7 },
+      { id: 'gray-l', colorId: 'gray', size: 'L', stock: 3 },
+      { id: 'gray-xl', colorId: 'gray', size: 'XL', stock: 1 },
+      { id: 'black-s', colorId: 'black', size: 'S', stock: 5 },
+      { id: 'black-m', colorId: 'black', size: 'M', stock: 6 },
+      { id: 'black-l', colorId: 'black', size: 'L', stock: 2 },
+      { id: 'black-xl', colorId: 'black', size: 'XL', stock: 0 },
+    ],
+    rating: 4.8,
+    reviewCount: 86,
+    isFeatured: true,
+    isNew: true,
+    isBestSeller: false,
+  },
+  {
+    id: 'prod-003',
+    slug: 'straight-fit-jeans',
+    name: 'Straight Fit Jeans',
+    description: 'Classic straight-fit jeans with a timeless look.',
+    price: 49.99,
+    compareAtPrice: 59.99,
+    category: 'jeans',
+    
+images: [
+  'https://images.unsplash.com/photo-1542272604-787c3835535d?w=900',
+  'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=900',
+  'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=900',
+  'https://images.unsplash.com/photo-1475178626620-a4d074967452?w=900',
+],
+
+    colors: [
+      { id: 'blue', name: 'Blue', hex: '#315A85' },
+      { id: 'dark-blue', name: 'Dark Blue', hex: '#172D46' },
+    ],
+    sizes: ['30', '32', '34', '36'],
+    variants: [
+      { id: 'blue-30', colorId: 'blue', size: '30', stock: 5 },
+      { id: 'blue-32', colorId: 'blue', size: '32', stock: 8 },
+      { id: 'blue-34', colorId: 'blue', size: '34', stock: 4 },
+      { id: 'blue-36', colorId: 'blue', size: '36', stock: 2 },
+      { id: 'dark-blue-30', colorId: 'dark-blue', size: '30', stock: 3 },
+      { id: 'dark-blue-32', colorId: 'dark-blue', size: '32', stock: 6 },
+      { id: 'dark-blue-34', colorId: 'dark-blue', size: '34', stock: 0 },
+      { id: 'dark-blue-36', colorId: 'dark-blue', size: '36', stock: 1 },
+    ],
+    rating: 4.3,
+    reviewCount: 54,
+    isFeatured: false,
+    isNew: false,
+    isBestSeller: true,
+  },
+]
