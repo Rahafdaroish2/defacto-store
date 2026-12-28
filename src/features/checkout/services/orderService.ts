@@ -24,4 +24,15 @@ export const orderService = {
       return order
     })
   },
+
+  // The same answer for a missing order and someone else's order, so the page
+  // doesn't reveal which numbers exist. Guest orders have no owner to check.
+  getByNumber(number: string, userId: string | null): Promise<Order | null> {
+    return mockRequest(() => {
+      const order = readOrders().find((item) => item.number === number)
+      const isAllowed = order && (order.userId === null || order.userId === userId)
+
+      return isAllowed ? order : null
+    })
+  },
 }

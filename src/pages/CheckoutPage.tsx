@@ -1,19 +1,21 @@
 import { useRef } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate, useLocation } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuthStore } from '../features/auth/store/authStore'
 import { useCartStore } from '../features/cart/store/cartStore'
 import CheckoutForm from '../features/checkout/components/CheckoutForm'
-import OrderConfirmation from '../features/checkout/components/OrderConfirmation'
 import OrderSummary from '../features/checkout/components/OrderSummary'
 import type { CheckoutValues } from '../features/checkout/schemas/checkoutSchema'
+import { orderQueries } from '../features/checkout/services/orderQueries'
 import { orderService } from '../features/checkout/services/orderService'
 import { getOrderTotals } from '../features/checkout/utils/orderTotals'
 
 function CheckoutPage() {
   const { t } = useTranslation()
   const location = useLocation()
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
 
   const user = useAuthStore((state) => state.user)
   const items = useCartStore((state) => state.items)
@@ -25,7 +27,13 @@ function CheckoutPage() {
 
   const mutation = useMutation({
     mutationFn: orderService.create,
-    onSuccess: clearCart,
+    onSuccess: (order) => {
+      // We already have the order, so its page can show it without another request
+      queryClient.setQueryData(orderQueries.detail(order.number, order.userId).queryKey, order)
+      clearCart()
+      // replace: Back must not return to a form that was already sent
+      void navigate(`/orders/${order.number}`, { replace: true })
+    },
     onSettled: () => {
       isSending.current = false
     },
@@ -38,13 +46,10 @@ function CheckoutPage() {
     mutation.mutate({ userId: user?.id ?? null, customer, items })
   }
 
-  if (mutation.data) {
-    return <OrderConfirmation order={mutation.data} />
-  }
-
-  // The cart is emptied just before the order arrives in mutation.data
-  if (items.length === 0 && !mutation.isPending) {
-    return <Navigate to="/cart" replace />
+  if (items.length === 0) {
+    // After an order the cart is empty too, but the order page is about to open
+    const isLeaving = mutation.isPending || mutation.isSuccess
+    return isLeaving ? null : <Navigate to="/cart" replace />
   }
 
   const totals = getOrderTotals(items)
@@ -72,7 +77,7 @@ function CheckoutPage() {
           />
         </div>
 
-        <OrderSummary items={items} totals={totals} />
+        <OrderSummary items={items} totals={totals} showShippingHint />
       </div>
     </section>
   )
