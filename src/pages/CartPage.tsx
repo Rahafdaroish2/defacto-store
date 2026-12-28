@@ -130,13 +130,16 @@ function CartPage() {
             <span>${subtotal.toFixed(2)}</span>
           </div>
 
-          <button
-            type="button"
-            disabled
-            className="mt-6 w-full bg-brand-black py-3 text-white opacity-50"
+          <p className="mt-2 text-sm text-gray-500">
+            Shipping is calculated at checkout.
+          </p>
+
+          <Link
+            to="/checkout"
+            className="mt-6 block bg-brand-black py-3 text-center text-white hover:bg-gray-800"
           >
             Checkout
-          </button>
+          </Link>
         </aside>
       </div>
     </section>
