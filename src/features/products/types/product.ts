@@ -1,6 +1,10 @@
+import type { LocalizedText } from '../../../utils/localizedText'
+
+export type Department = 'women' | 'men' | 'girls' | 'boys'
+
 export interface ProductColor {
   id: string
-  name: string
+  name: LocalizedText
   hex: string
 }
 
@@ -19,8 +23,11 @@ export interface ProductCategory {
 export interface Product {
   id: string
   slug: string
-  name: string
-  description: string
+  name: LocalizedText
+  description: LocalizedText
+
+  // More than one for unisex products
+  departments: Department[]
 
   price: number
   compareAtPrice?: number

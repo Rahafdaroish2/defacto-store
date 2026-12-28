@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { formatPrice } from '../../../utils/formatPrice'
+import { useLocalizedText } from '../../../utils/localizedText'
 import type { Product } from '../types/product'
 import WishlistButton from '../../wishlist/components/WishlistButton'
 
@@ -8,6 +9,9 @@ interface ProductCardProps {
 }
 
 function ProductCard({ product }: ProductCardProps) {
+  const localize = useLocalizedText()
+  const name = localize(product.name)
+
   const originalPrice = product.compareAtPrice
 
   const hasDiscount = originalPrice !== undefined && originalPrice > product.price
@@ -23,7 +27,7 @@ function ProductCard({ product }: ProductCardProps) {
         <Link to={`/products/${product.slug}`}>
           <img
             src={product.images[0]}
-            alt={product.name}
+            alt={name}
             className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </Link>
@@ -37,7 +41,7 @@ function ProductCard({ product }: ProductCardProps) {
 
         <WishlistButton
           productId={product.id}
-          productName={product.name}
+          productName={name}
           className="absolute end-3 top-3 flex size-10 items-center justify-center rounded-full bg-white"
         />
       </div>
@@ -47,7 +51,7 @@ function ProductCard({ product }: ProductCardProps) {
           to={`/products/${product.slug}`}
           className="block font-medium text-brand-black hover:underline"
         >
-          {product.name}
+          {name}
         </Link>
 
         <div className="flex items-center gap-2">
@@ -67,8 +71,8 @@ function ProductCard({ product }: ProductCardProps) {
             <span
               key={color.id}
               role="img"
-              title={color.name}
-              aria-label={color.name}
+              title={localize(color.name)}
+              aria-label={localize(color.name)}
               className="h-4 w-4 rounded-full border border-gray-300"
               style={{ backgroundColor: color.hex }}
             />

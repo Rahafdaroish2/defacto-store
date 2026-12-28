@@ -1,15 +1,25 @@
 import { mockRequest } from '../../../services/mockRequest'
 import { products } from '../data/products'
 import { searchKeywords } from '../data/searchKeywords'
-import type { Product, ProductCategory } from '../types/product'
+import type { Department, Product, ProductCategory } from '../types/product'
 import type {
+  DepartmentFilter,
   ProductFilterOptions,
   ProductFilters,
   ProductListResult,
   ProductSort,
 } from '../types/productFilters'
 
-const PAGE_SIZE = 6
+// Fills whole rows in a grid of 2, 3 or 4 columns
+const PAGE_SIZE = 12
+
+const departmentsByFilter: Record<DepartmentFilter, Department[]> = {
+  women: ['women'],
+  men: ['men'],
+  kids: ['girls', 'boys'],
+  girls: ['girls'],
+  boys: ['boys'],
+}
 
 // Makes "T-Shirt" match "tshirt" and "أحمر" match "احمر"
 const normalizeText = (text: string) =>
@@ -29,10 +39,16 @@ const toWords = (text: string) =>
 const getSearchWords = (product: Product) =>
   toWords(
     [
-      product.name,
+      product.name.en,
+      product.name.ar,
+      ...product.departments.flatMap((id) => [id, ...(searchKeywords[id] ?? [])]),
       product.category,
       ...(searchKeywords[product.category] ?? []),
-      ...product.colors.flatMap((color) => [color.name, ...(searchKeywords[color.id] ?? [])]),
+      ...product.colors.flatMap((color) => [
+        color.name.en,
+        color.name.ar,
+        ...(searchKeywords[color.id] ?? []),
+      ]),
     ].join(' '),
   )
 
@@ -75,6 +91,7 @@ export const productService = {
   },
 
   getList({
+    department,
     category,
     colors,
     sizes,
@@ -86,6 +103,8 @@ export const productService = {
       const matches = products
         .filter(
           (product) =>
+            (department === '' ||
+              product.departments.some((id) => departmentsByFilter[department].includes(id))) &&
             (category === '' || product.category === category) &&
             product.price <= maxPrice &&
             (colors.length === 0 || product.colors.some((color) => colors.includes(color.id))) &&

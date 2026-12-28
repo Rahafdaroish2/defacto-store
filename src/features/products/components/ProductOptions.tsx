@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useLocalizedText } from '../../../utils/localizedText'
 import type { Product } from '../types/product'
 import { getStock } from '../utils/variants'
 
@@ -18,6 +19,7 @@ function ProductOptions({
   onSizeChange,
 }: ProductOptionsProps) {
   const { t } = useTranslation()
+  const localize = useLocalizedText()
 
   return (
     <>
@@ -30,7 +32,7 @@ function ProductOptions({
               key={color.id}
               type="button"
               onClick={() => onColorChange(color.id)}
-              aria-label={t('productPage.colorOption', { color: color.name })}
+              aria-label={t('productPage.colorOption', { color: localize(color.name) })}
               aria-pressed={selectedColorId === color.id}
               className={`flex items-center gap-2 border p-2 text-sm ${
                 selectedColorId === color.id ? 'border-brand-black' : 'border-gray-300'
@@ -40,7 +42,7 @@ function ProductOptions({
                 className="h-5 w-5 rounded-full border border-gray-300"
                 style={{ backgroundColor: color.hex }}
               />
-              {color.name}
+              {localize(color.name)}
             </button>
           ))}
         </div>

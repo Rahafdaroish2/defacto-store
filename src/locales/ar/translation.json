@@ -32,13 +32,22 @@
     "bestSellers": "الأكثر مبيعًا",
     "viewAll": "عرض الكل"
   },
+  "departments": {
+    "women": "نساء",
+    "men": "رجال",
+    "kids": "أطفال",
+    "girls": "بنات",
+    "boys": "أولاد"
+  },
   "categories": {
     "t-shirts": "تيشيرتات",
     "hoodies": "هوديز",
     "jeans": "جينز",
     "jackets": "جاكيتات",
     "dresses": "فساتين",
-    "shirts": "قمصان"
+    "shirts": "قمصان",
+    "trousers": "بناطيل",
+    "knitwear": "ملابس صوفية"
   },
   "searchPage": {
     "title": "البحث",
@@ -82,7 +91,9 @@
       "biggest-discount": "أكبر خصم"
     },
     "emptyTitle": "لا توجد منتجات تطابق الفلاتر",
-    "emptyText": "جرّب سعرًا أعلى، أو أزل لونًا أو مقاسًا."
+    "emptyText": "جرّب سعرًا أعلى، أو أزل لونًا أو مقاسًا.",
+    "departments": "الأقسام",
+    "allDepartments": "الكل"
   },
   "pagination": {
     "label": "الصفحات",
