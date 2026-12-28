@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Search, UserRound, Heart, ShoppingBag } from 'lucide-react'
 import SearchForm from '../../features/products/components/SearchForm'
+import { useAuthStore } from '../../features/auth/store/authStore'
 import { useCartStore } from '../../features/cart/store/cartStore'
 import { useWishlistStore } from '../../features/wishlist/store/wishlistStore'
 
@@ -12,6 +13,8 @@ function Header() {
 
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const searchButtonRef = useRef<HTMLButtonElement>(null)
+
+  const userName = useAuthStore((state) => state.user?.name)
 
   const cartCount = useCartStore((state) =>
     state.items.reduce((total, item) => total + item.quantity, 0),
@@ -57,9 +60,13 @@ function Header() {
             <Search size={20} />
           </button>
 
-          <button type="button" aria-label={t('account')}>
-            <UserRound size={20} />
-          </button>
+          {/* ProtectedRoute sends guests from here to the login page */}
+          <Link
+            to="/account"
+            aria-label={userName ? `${t('account')}: ${userName}` : t('auth.login.title')}
+          >
+            <UserRound size={20} className={userName ? 'fill-current' : undefined} />
+          </Link>
 
           <Link
             to="/wishlist"
