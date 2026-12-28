@@ -22,6 +22,24 @@
     "addProduct": "إضافة {{name}} إلى المفضلة",
     "removeProduct": "إزالة {{name}} من المفضلة"
   },
+  "homePage": {
+    "heroTitle": "أناقة يومية بكل بساطة",
+    "heroText": "قطع جديدة لكل موسم، سهلة التنسيق مع بعضها.",
+    "shopNow": "تسوّق الآن",
+    "categories": "تسوّق حسب الفئة",
+    "featured": "منتجات مميزة",
+    "newArrivals": "وصل حديثًا",
+    "bestSellers": "الأكثر مبيعًا",
+    "viewAll": "عرض الكل"
+  },
+  "categories": {
+    "t-shirts": "تيشيرتات",
+    "hoodies": "هوديز",
+    "jeans": "جينز",
+    "jackets": "جاكيتات",
+    "dresses": "فساتين",
+    "shirts": "قمصان"
+  },
   "footer": {
     "description": "اكتشف الأزياء المناسبة لكل لحظة.",
     "customerService": "خدمة العملاء",

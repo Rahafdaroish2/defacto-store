@@ -1,6 +1,6 @@
 
 import { products } from '../data/products'
-import type { Product } from '../types/product'
+import type { Product, ProductCategory } from '../types/product'
 
 export const productService = {
   getAll(): Product[] {
@@ -15,6 +15,15 @@ export const productService = {
     return ids
       .map((id) => products.find((product) => product.id === id))
       .filter((product) => product !== undefined)
+  },
+
+  getCategories(): ProductCategory[] {
+    const categoryIds = [...new Set(products.map((product) => product.category))]
+
+    return categoryIds.map((id) => ({
+      id,
+      image: products.find((product) => product.category === id)?.images[0] ?? '',
+    }))
   },
 
   getFeatured(): Product[] {

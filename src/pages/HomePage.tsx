@@ -1,39 +1,51 @@
+import { Link } from 'react-router'
+import { useTranslation } from 'react-i18next'
+import FeaturedCategories from '../features/products/components/FeaturedCategories'
+import ProductSection from '../features/products/components/ProductSection'
+import { productService } from '../features/products/services/productService'
+
+const HERO_IMAGE = 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600'
+const SECTION_SIZE = 4
 
 function HomePage() {
+  const { t } = useTranslation()
+
+  const categories = productService.getCategories()
+  const featured = productService.getFeatured().slice(0, SECTION_SIZE)
+  const newArrivals = productService.getNewArrivals().slice(0, SECTION_SIZE)
+  const bestSellers = productService.getBestSellers().slice(0, SECTION_SIZE)
+
   return (
-    <main className="min-h-screen bg-brand-white p-8 text-brand-black">
-      <h1 className="mb-8 text-3xl font-bold">
-        DeFacto Store
-      </h1>
+    <>
+      {/* Hero */}
+      <section className="relative flex min-h-[60vh] items-center bg-brand-black">
+        <img
+          src={HERO_IMAGE}
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover opacity-50"
+        />
 
-      <div className="space-y-4 rounded-xl border border-gray-200 p-6">
-        <h2 className="text-xl font-semibold">
-          Brand Colors
-        </h2>
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-16 text-brand-white sm:px-6">
+          <h1 className="max-w-xl text-4xl font-bold sm:text-5xl">{t('homePage.heroTitle')}</h1>
 
-        <div className="flex flex-wrap gap-3">
-          <div className="rounded-lg bg-brand-black px-5 py-4 text-brand-white">
-            Black
-          </div>
+          <p className="mt-4 max-w-md text-lg">{t('homePage.heroText')}</p>
 
-          <div className="rounded-lg border border-gray-200 bg-brand-white px-5 py-4">
-            White
-          </div>
-
-          <div className="rounded-lg bg-brand-cyan px-5 py-4 text-white">
-            Cyan
-          </div>
-
-          <div className="rounded-lg bg-brand-gold px-5 py-4 text-white">
-            Olive Gold
-          </div>
+          <Link
+            to="/products"
+            className="mt-8 inline-block bg-brand-white px-8 py-3 font-semibold text-brand-black hover:bg-gray-200"
+          >
+            {t('homePage.shopNow')}
+          </Link>
         </div>
+      </section>
 
-        <button className="rounded-lg bg-brand-cyan px-6 py-3 font-semibold text-white">
-          Shop Now
-        </button>
-      </div>
-    </main>
+      <FeaturedCategories categories={categories} />
+
+      <ProductSection title={t('homePage.featured')} products={featured} viewAllHref="/products" />
+      <ProductSection title={t('homePage.newArrivals')} products={newArrivals} />
+      <ProductSection title={t('homePage.bestSellers')} products={bestSellers} />
+    </>
   )
 }
 

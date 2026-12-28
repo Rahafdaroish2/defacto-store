@@ -1,12 +1,21 @@
 
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Outlet } from 'react-router'
+import { Outlet, useLocation, useNavigationType } from 'react-router'
 import Header from './Header'
 import Footer from './Footer'
 
 function AppLayout() {
   const { i18n } = useTranslation()
+  const { pathname } = useLocation()
+  const navigationType = useNavigationType()
+
+  // Start new pages at the top; Back/Forward (POP) keeps the browser's position
+  useEffect(() => {
+    if (navigationType === 'PUSH') {
+      window.scrollTo(0, 0)
+    }
+  }, [pathname, navigationType])
 
   useEffect(() => {
     const direction = i18n.language === 'ar' ? 'rtl' : 'ltr'
