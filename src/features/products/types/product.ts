@@ -12,6 +12,11 @@ export interface ProductVariant {
   stock: number
 }
 
+export interface ProductCategory {
+  id: string
+  image: string
+}
+
 export interface Product {
   id: string
   slug: string

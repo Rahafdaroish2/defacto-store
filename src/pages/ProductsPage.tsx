@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import ProductCard from '../features/products/components/ProductCard'
 import { products } from '../features/products/data/products'
 
@@ -13,7 +14,6 @@ function ProductsPage() {
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   // Filter States
-  const [selectedCategory, setSelectedCategory] = useState('')
   const [selectedColors, setSelectedColors] = useState<string[]>([])
   const [selectedSizes, setSelectedSizes] = useState<string[]>([])
 
@@ -23,6 +23,28 @@ function ProductsPage() {
 
   // Available Filter Options
   const categories = [...new Set(products.map((product) => product.category))]
+
+  // Category lives in the URL so homepage category links can open a filtered list
+  const [searchParams, setSearchParams] = useSearchParams()
+  const categoryParam = searchParams.get('category') ?? ''
+  const selectedCategory = categories.includes(categoryParam) ? categoryParam : ''
+
+  const setSelectedCategory = (category: string) => {
+    setSearchParams(
+      (previous) => {
+        const next = new URLSearchParams(previous)
+
+        if (category) {
+          next.set('category', category)
+        } else {
+          next.delete('category')
+        }
+
+        return next
+      },
+      { replace: true },
+    )
+  }
 
   const availableColors = [
     ...new Map(

@@ -18,6 +18,24 @@
     "addProduct": "Add {{name}} to wishlist",
     "removeProduct": "Remove {{name}} from wishlist"
   },
+  "homePage": {
+    "heroTitle": "Everyday Style, Made Simple",
+    "heroText": "Fresh pieces for every season, picked to mix and match.",
+    "shopNow": "Shop Now",
+    "categories": "Shop by Category",
+    "featured": "Featured Products",
+    "newArrivals": "New Arrivals",
+    "bestSellers": "Best Sellers",
+    "viewAll": "View All"
+  },
+  "categories": {
+    "t-shirts": "T-Shirts",
+    "hoodies": "Hoodies",
+    "jeans": "Jeans",
+    "jackets": "Jackets",
+    "dresses": "Dresses",
+    "shirts": "Shirts"
+  },
   "footer": {
     "description": "Discover fashion for every moment.",
     "customerService": "Customer Service",
