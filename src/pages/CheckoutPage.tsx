@@ -34,10 +34,14 @@ function CheckoutPage() {
     onSuccess: (order) => {
       // We already have the order, so its page can show it without another request
       queryClient.setQueryData(orderQueries.detail(order.number, order.userId).queryKey, order)
+      // A list loaded before this order is out of date now
+      if (order.userId) {
+        void queryClient.invalidateQueries(orderQueries.list(order.userId))
+      }
       clearCart()
       clearDraft()
       // replace: Back must not return to a form that was already sent
-      void navigate(`/orders/${order.number}`, { replace: true })
+      void navigate(`/orders/${order.number}`, { replace: true, state: { isNewOrder: true } })
     },
     onSettled: () => {
       isSending.current = false

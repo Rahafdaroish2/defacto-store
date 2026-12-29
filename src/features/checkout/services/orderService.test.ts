@@ -27,6 +27,14 @@ describe('orderService', () => {
     expect(await orderService.getByNumber(number, null)).toBeNull()
   })
 
+  it('lists only the orders of the account', async () => {
+    const { number } = await createOrder('owner')
+    await createOrder('someone-else')
+    await createOrder(null)
+
+    expect((await orderService.getByUser('owner')).map((order) => order.number)).toEqual([number])
+  })
+
   it('finds guest orders, and returns null for unknown numbers', async () => {
     const { number } = await createOrder(null)
 

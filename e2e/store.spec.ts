@@ -56,10 +56,23 @@ test('a new customer registers during checkout, and only they can see the order'
   await expect(page.getByLabel('Full Name')).toHaveValue('New Customer')
   // Typed before leaving for the register page
   await expect(page.getByLabel('City')).toHaveValue('Nablus')
+
+  // Loads the empty list, so the new order must replace the cached answer
+  await page.getByRole('link', { name: 'My Account: New Customer' }).click()
+  await page.getByRole('link', { name: 'My Orders' }).click()
+  await expect(page.getByText(/haven't placed any orders/)).toBeVisible()
+  await page.goBack()
+  await page.goBack()
+
   await fillDelivery(page)
   await page.getByRole('button', { name: /Place Order/ }).click()
   await expect(page.getByRole('heading', orderConfirmation)).toBeVisible()
   const orderUrl = page.url()
+
+  await page.getByRole('link', { name: 'My Orders' }).click()
+  await page.getByRole('link', { name: /Order number/ }).click()
+  await expect(page).toHaveURL(orderUrl)
+  await expect(page.getByRole('heading', { name: 'Order Details' })).toBeVisible()
 
   await page.getByRole('link', { name: 'My Account: New Customer' }).click()
   await page.getByRole('button', { name: 'Log Out' }).click()
