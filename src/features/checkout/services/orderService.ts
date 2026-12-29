@@ -25,6 +25,15 @@ export const orderService = {
     })
   },
 
+  // Newest first. Guest orders are left out, because they don't belong to an account.
+  getByUser(userId: string): Promise<Order[]> {
+    return mockRequest(() =>
+      readOrders()
+        .filter((order) => order.userId === userId)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    )
+  },
+
   // The same answer for a missing order and someone else's order, so the page
   // doesn't reveal which numbers exist. Guest orders have no owner to check.
   getByNumber(number: string, userId: string | null): Promise<Order | null> {

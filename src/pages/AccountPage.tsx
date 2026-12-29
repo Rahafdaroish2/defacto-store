@@ -43,6 +43,10 @@ function AccountPage() {
       </dl>
 
       <div className="mt-8 flex flex-wrap gap-4">
+        <Link to="/orders" className="border border-gray-300 px-6 py-3 hover:border-brand-black">
+          {t('ordersPage.title')}
+        </Link>
+
         <Link to="/wishlist" className="border border-gray-300 px-6 py-3 hover:border-brand-black">
           {t('wishlist')}
         </Link>

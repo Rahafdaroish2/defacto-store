@@ -13,6 +13,7 @@ const SearchPage = lazy(() => import('../../pages/SearchPage'))
 const WishlistPage = lazy(() => import('../../pages/WishlistPage'))
 const CartPage = lazy(() => import('../../pages/CartPage'))
 const CheckoutPage = lazy(() => import('../../pages/CheckoutPage'))
+const OrdersPage = lazy(() => import('../../pages/OrdersPage'))
 const OrderPage = lazy(() => import('../../pages/OrderPage'))
 const LoginPage = lazy(() => import('../../pages/LoginPage'))
 const RegisterPage = lazy(() => import('../../pages/RegisterPage'))
@@ -39,6 +40,7 @@ function AppRouter() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

@@ -186,7 +186,8 @@
     "continueShopping": "Continue Shopping",
     "notFoundTitle": "Order not found",
     "notFoundText": "Check the order number in the link.",
-    "loginHint": "Did you order with an account?"
+    "loginHint": "Did you order with an account?",
+    "detailsTitle": "Order Details"
   },
   "cartPage": {
     "empty": "Your cart is currently empty.",
@@ -249,5 +250,12 @@
   "rating": {
     "label_one": "Rated {{rating}} out of 5 from {{count}} review",
     "label_other": "Rated {{rating}} out of 5 from {{count}} reviews"
+  },
+  "ordersPage": {
+    "title": "My Orders",
+    "empty": "You haven't placed any orders with this account yet.",
+    "startShopping": "Start Shopping",
+    "pieces_one": "{{count}} item",
+    "pieces_other": "{{count}} items"
   }
 }
