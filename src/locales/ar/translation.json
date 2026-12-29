@@ -198,7 +198,8 @@
     "continueShopping": "متابعة التسوق",
     "notFoundTitle": "الطلب غير موجود",
     "notFoundText": "تأكد من رقم الطلب في الرابط.",
-    "loginHint": "هل طلبت من خلال حسابك؟"
+    "loginHint": "هل طلبت من خلال حسابك؟",
+    "detailsTitle": "تفاصيل الطلب"
   },
   "cartPage": {
     "empty": "سلتك فارغة حاليًا.",
@@ -273,5 +274,16 @@
     "label_few": "التقييم {{rating}} من 5، عدد المراجعات: {{count}}",
     "label_many": "التقييم {{rating}} من 5، عدد المراجعات: {{count}}",
     "label_other": "التقييم {{rating}} من 5، عدد المراجعات: {{count}}"
+  },
+  "ordersPage": {
+    "title": "طلباتي",
+    "empty": "لا توجد طلبات في هذا الحساب بعد.",
+    "startShopping": "ابدأ التسوق",
+    "pieces_zero": "لا توجد قطع",
+    "pieces_one": "قطعة واحدة",
+    "pieces_two": "قطعتان",
+    "pieces_few": "{{count}} قطع",
+    "pieces_many": "{{count}} قطعة",
+    "pieces_other": "{{count}} قطعة"
   }
 }

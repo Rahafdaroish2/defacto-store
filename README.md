@@ -22,7 +22,7 @@ A responsive fashion store in English and Arabic, built with React and TypeScrip
 - **Cart and wishlist:** saved in the browser, and limited to the available stock
 - **Accounts:** register, log in, and protected pages (simulated)
 - **Checkout:** guest or signed in, with validation, shipping cost and cash on delivery
-- **Orders:** each order has its own page that only its owner can open
+- **Orders:** an order history for each account, and an order page that only its owner can open
 - **English and Arabic:** right-to-left layout, Arabic plurals, and a saved language
 - **Accessibility:** keyboard use, screen reader messages, and 40px touch targets
 

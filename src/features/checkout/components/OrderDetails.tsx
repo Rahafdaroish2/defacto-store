@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigationType } from 'react-router'
+import { Link, useLocation, useNavigationType } from 'react-router'
+import { formatDate } from '../../../utils/formatDate'
 import type { Order } from '../types/order'
 import OrderSummary from './OrderSummary'
 
@@ -11,6 +12,9 @@ interface OrderDetailsProps {
 function OrderDetails({ order }: OrderDetailsProps) {
   const { t, i18n } = useTranslation()
   const navigationType = useNavigationType()
+  const location = useLocation()
+  // Set by checkout and kept after a refresh. Opened from anywhere else, it's an older order.
+  const isNewOrder = Boolean((location.state as { isNewOrder?: boolean } | null)?.isNewOrder)
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   // Checkout replaces itself with this page, and AppLayout only scrolls on PUSH.
@@ -22,18 +26,12 @@ function OrderDetails({ order }: OrderDetailsProps) {
     }
   }, [navigationType])
 
-  // Latin digits, like the prices and the order number
-  const date = new Intl.DateTimeFormat(`${i18n.language}-u-nu-latn`, {
-    dateStyle: 'long',
-    timeStyle: 'short',
-  }).format(new Date(order.createdAt))
-
   const { customer } = order
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-bold outline-none">
-        {t('orderPage.title')}
+        {t(isNewOrder ? 'orderPage.title' : 'orderPage.detailsTitle')}
       </h1>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-3">
@@ -49,7 +47,7 @@ function OrderDetails({ order }: OrderDetailsProps) {
             <div>
               <dt className="text-sm text-gray-500">{t('orderPage.date')}</dt>
               <dd className="mt-1 font-medium">
-                <time dateTime={order.createdAt}>{date}</time>
+                <time dateTime={order.createdAt}>{formatDate(order.createdAt, i18n.language)}</time>
               </dd>
             </div>
 
@@ -81,12 +79,20 @@ function OrderDetails({ order }: OrderDetailsProps) {
             </div>
           </dl>
 
-          <Link
-            to="/products"
-            className="mt-8 inline-block bg-brand-black px-6 py-3 text-white hover:bg-gray-800"
-          >
-            {t('orderPage.continueShopping')}
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link to="/products" className="bg-brand-black px-6 py-3 text-white hover:bg-gray-800">
+              {t('orderPage.continueShopping')}
+            </Link>
+
+            {order.userId && (
+              <Link
+                to="/orders"
+                className="border border-gray-300 px-6 py-3 hover:border-brand-black"
+              >
+                {t('ordersPage.title')}
+              </Link>
+            )}
+          </div>
         </div>
 
         <OrderSummary items={order.items} totals={order} />
